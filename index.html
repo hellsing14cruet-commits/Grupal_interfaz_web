@@ -979,7 +979,7 @@
             font-size: 13px;
         }
 
-        /* FÓRMULAS CON DISEÑO DE DOS COLUMNAS */
+        /* FÓRMULAS CON DISEÑO DE DOS COLUMNAS + SIMULADORES DE 27 CONCEPTOS */
         .formulas-grid-scroll {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -999,10 +999,11 @@
             transition: all 0.3s ease;
         }
 
-        .tarjeta-formula-item:hover {
+        .tarjeta-formula-item:hover, .tarjeta-formula-item.activa {
             border-color: var(--green-money);
             background: var(--bg-card-hover);
             transform: translateY(-2px);
+            box-shadow: 0 0 14px rgba(46, 204, 113, 0.22);
         }
 
         .tarjeta-formula-item h5 {
@@ -1088,6 +1089,107 @@
             font-size: 14px;
             line-height: 1.6;
             margin-bottom: 15px;
+        }
+
+        /* SIMULADOR BÁSICO DINÁMICO DE CADA UNA DE LAS 27 FÓRMULAS */
+        .caja-simulador-formula-u1 {
+            margin-top: 22px;
+            background: linear-gradient(145deg, rgba(6, 17, 12, 0.96), rgba(12, 31, 22, 0.92));
+            border: 1px solid var(--green-money);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(46, 204, 113, 0.14);
+            transition: box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .caja-simulador-formula-u1.destello {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 28px rgba(214, 175, 55, 0.45);
+        }
+
+        .cabecera-sim-formula-u1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px dashed rgba(214, 175, 55, 0.35);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .cabecera-sim-formula-u1 h4 {
+            color: var(--gold-light);
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .badge-ecuacion-sim {
+            background: rgba(46, 204, 113, 0.14);
+            border: 1px solid var(--green-money);
+            color: var(--green-money);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .grid-inputs-sim-formula {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .campo-sim-formula label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .campo-sim-formula input {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+            background: #020604;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .campo-sim-formula input:focus {
+            border-color: var(--green-money);
+        }
+
+        .barra-resultado-sim-formula {
+            background: #020604;
+            border: 1px solid var(--gold-primary);
+            border-radius: 10px;
+            padding: 15px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .detalle-operacion-sim {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .valor-resultado-sim-formula {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--green-money);
         }
 
         /* TEORÍA */
@@ -1860,18 +1962,18 @@
             </div>
         </header>
 
-        <!-- FÓRMULAS EXCLUSIVAS UNIDAD 1 (27 IMÁGENES CONECTADAS A GITHUB - INTACTAS) -->
+        <!-- FÓRMULAS EXCLUSIVAS UNIDAD 1 (27 IMÁGENES CONECTADAS A GITHUB + 27 SIMULADORES BÁSICOS) -->
         <div id="bloque-formulas-u1" class="panel-modulo">
-            <h3>Seleccione una Fórmula para ver la Imagen y su Concepto (27 Opciones)</h3>
+            <h3>Seleccione una Fórmula para ver la Imagen, su Concepto y su Simulador Básico (27 Opciones)</h3>
             <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px;">
-                Haz clic sobre cualquier tema para cargar simultáneamente la imagen original y su concepto corto explicativo (haz clic en la imagen para ampliarla):
+                Haz clic sobre cualquier tema o sobre la imagen inferior para interactuar con el simulador básico correspondiente a cada una de las 27 fórmulas:
             </p>
 
             <div class="formulas-grid-scroll" id="grid-formulas-u1"></div>
 
             <div class="contenedor-detalle-formula-duo">
                 <div class="caja-imagen-formula-lado" id="contenedor-visual-u1">
-                    <img src="https://raw.githubusercontent.com/hellsing14cruet-commits/formulaimagenes/main/pagina%2061.PNG" alt="Página 61" class="imagen-formula-desplegada" onclick="abrirLightbox(this.src)">
+                    <img src="https://raw.githubusercontent.com/hellsing14cruet-commits/formulaimagenes/main/pagina%2061.PNG" alt="Página 61" class="imagen-formula-desplegada" onclick="enfocarSimuladorFormulaU1()">
                 </div>
 
                 <div class="caja-concepto-lado">
@@ -1879,6 +1981,28 @@
                     <p id="concepto-formula-u1">
                         Fundamentos de progresiones y variaciones matemáticas aplicadas a la valoración financiera en el tiempo.
                     </p>
+                    <button class="btn-accion-secundario" onclick="enfocarSimuladorFormulaU1()" style="width: 100%; margin-top: 6px;">
+                        🧮 Usar Simulador Básico Abajo ↓
+                    </button>
+                </div>
+            </div>
+
+            <!-- SIMULADOR BÁSICO INTERACTIVO DE CADA UNO DE LOS 27 CONCEPTOS -->
+            <div class="caja-simulador-formula-u1" id="contenedor-simulador-formula-u1">
+                <div class="cabecera-sim-formula-u1">
+                    <h4 id="titulo-sim-formula-u1">Simulador Básico #1: Progresiones Aritméticas</h4>
+                    <span class="badge-ecuacion-sim" id="ecuacion-sim-formula-u1">u_n = a + (n - 1) · d</span>
+                </div>
+
+                <div class="grid-inputs-sim-formula" id="inputs-sim-formula-u1"></div>
+
+                <div class="barra-resultado-sim-formula">
+                    <div class="detalle-operacion-sim" id="detalle-sim-formula-u1">
+                        Cálculo paso a paso en tiempo real
+                    </div>
+                    <div class="valor-resultado-sim-formula" id="resultado-sim-formula-u1">
+                        Resultado: 0.00
+                    </div>
                 </div>
             </div>
         </div>
@@ -2031,44 +2155,546 @@
     </footer>
 
     <script>
-        // RUTAS REALES DE REPOSITORIOS EN GITHUB (UNIDAD 1 INTACTA)
+        // RUTAS REALES DE REPOSITORIOS EN GITHUB (INTACTAS)
         const BASE_URL_FORMULAS_U1 = 'https://raw.githubusercontent.com/hellsing14cruet-commits/formulaimagenes/main/';
         const BASE_URL_TEORIA_U1 = 'https://raw.githubusercontent.com/hellsing14cruet-commits/Intrumetos-web/main/';
 
-        // CATÁLOGO COMPLETO DE LAS 27 IMÁGENES DE FÓRMULAS
+        // CATÁLOGO COMPLETO DE LAS 27 IMÁGENES DE FÓRMULAS CON SUS 27 SIMULADORES BÁSICOS
         const CATALOGO_FORMULAS_U1 = [
-            { archivo: 'pagina 61.PNG', titulo: 'Progresiones Aritméticas', sub: 'Página 61', desc: 'Sucesión numérica donde cada término se obtiene sumando una diferencia constante (d) al término anterior.' },
-            { archivo: 'pagina 63.PNG', titulo: 'Suma de Términos (Progresión Aritmética)', sub: 'Página 63', desc: 'Cálculo de la sumatoria total de los n primeros términos de una progresión aritmética.' },
-            { archivo: 'pagina 69.PNG', titulo: 'Progresiones Geométricas', sub: 'Página 69', desc: 'Sucesión donde cada término posterior se obtiene multiplicando el anterior por una razón constante (r).' },
-            { archivo: 'pagina 71.PNG', titulo: 'Suma de Progresión Geométrica', sub: 'Página 71', desc: 'Expresión analítica para sumar los n términos de una serie geométrica finita.' },
-            { archivo: 'pagina 95.PNG', titulo: 'Interés Simple Ordinario', sub: 'Página 95', desc: 'Fórmula fundamental I = C · i · t para el cálculo del rendimiento lineal sobre el capital inicial.' },
-            { archivo: 'pagina 96.PNG', titulo: 'Capital, Tasa y Tiempo en Interés Simple', sub: 'Página 96', desc: 'Despejes algebraicos para hallar el capital inicial (C), tasa de interés (i) o plazo (t).' },
-            { archivo: 'pagina 111.PNG', titulo: 'Monto Futuro a Interés Simple', sub: 'Página 111', desc: 'Suma del capital inicial más los intereses devengados: M = C(1 + i · t).' },
-            { archivo: 'pagina 131.PNG', titulo: 'Valor Presente a Interés Simple', sub: 'Página 131', desc: 'Actualización o descuento racional de un monto futuro hacia el momento presente: C = M / (1 + i · t).' },
-            { archivo: 'pagina 133.PNG', titulo: 'Descuento Comercial Bancario', sub: 'Página 133', desc: 'Rebaja aplicada sobre el valor nominal de un documento antes de su vencimiento: D = M · d · t.' },
-            { archivo: 'pagina 134.PNG', titulo: 'Valor Comercial o Efectivo', sub: 'Página 134', desc: 'Valor líquido recibido tras deducir el descuento bancario: P = M(1 - d · t).' },
-            { archivo: 'pagina 151.jpg', titulo: 'Ecuaciones de Valor Equivalente', sub: 'Página 151', desc: 'Igualación de conjuntos de obligaciones financieras en una fecha focal común.' },
-            { archivo: 'pagina 168.PNG', titulo: 'Interés Compuesto (Monto Futuro)', sub: 'Página 168', desc: 'Capitalización periódica de intereses donde los intereses generan nuevos intereses: M = C(1 + i/p)^(np).' },
-            { archivo: 'pagina 178.PNG', titulo: 'Tasa Efectiva y Nominal Equivalente', sub: 'Página 178', desc: 'Conversión entre tasas nominales capitalizables y tasas efectivas anuales equivalentes.' },
-            { archivo: 'pagina 230.PNG', titulo: 'Valor Presente a Interés Compuesto', sub: 'Página 230', desc: 'Descuento compuesto de un capital futuro hacia el presente: C = M(1 + i/p)^(-np).' },
-            { archivo: 'pagina 240.PNG', titulo: 'Cálculo del Tiempo (n) en Interés Compuesto', sub: 'Página 240', desc: 'Aplicación de logaritmos para determinar el número de periodos de capitalización.' },
-            { archivo: 'pagina 249.PNG', titulo: 'Cálculo de la Tasa (i) en Interés Compuesto', sub: 'Página 249', desc: 'Determinación de la tasa periódica de rendimiento o costo financiero.' },
-            { archivo: 'pagina 314.PNG', titulo: 'Anualidades Ordinarias (Monto)', sub: 'Página 314', desc: 'Acumulación futura de una serie uniforme de pagos realizados al final de cada periodo.' },
-            { archivo: 'pagina 317.PNG', titulo: 'Anualidades Ordinarias (Valor Presente)', sub: 'Página 317', desc: 'Valor actual de una serie de rentas periódicas vencidas.' },
-            { archivo: 'pagina 323.PNG', titulo: 'Cálculo de la Renta (R) en Anualidades', sub: 'Página 323', desc: 'Determinación de la cuota periódica uniforme conocida la deuda o el monto objetivo.' },
-            { archivo: 'pagina 328.PNG', titulo: 'Número de Pagos en Anualidades', sub: 'Página 328', desc: 'Cálculo logarítmico del plazo o cantidad de cuotas periódicas.' },
-            { archivo: 'pagina 371.PNG', titulo: 'Anualidades Anticipadas (Monto)', sub: 'Página 371', desc: 'Monto acumulado cuando los pagos se realizan al inicio de cada periodo.' },
-            { archivo: 'pagina 376.PNG', titulo: 'Anualidades Anticipadas (Valor Presente)', sub: 'Página 376', desc: 'Valor presente de una serie de rentas pagadas por adelantado.' },
-            { archivo: 'pagina 402.PNG', titulo: 'Anualidades Diferidas', sub: 'Página 402', desc: 'Valoración de series de pagos que inician después de transcurrido un periodo de gracia.' },
-            { archivo: 'pagina 407.PNG', titulo: 'Perpetuidades y Rentas Indefinidas', sub: 'Página 407', desc: 'Valor presente de una serie de pagos periódicos de duración infinita: VP = R / i.' },
-            { archivo: 'pagina 422.PNG', titulo: 'Amortización de Deudas', sub: 'Página 422', desc: 'Distribución de cada cuota periódica entre abono a capital e intereses sobre saldos.' },
-            { archivo: 'pagina 430.PNG', titulo: 'Fondos de Amortización', sub: 'Página 430', desc: 'Acumulación de depósitos periódicos destinados a liquidar una obligación futura.' },
-            { archivo: 'pagina 441.PNG', titulo: 'Depreciación y Valor en Libros', sub: 'Página 441', desc: 'Pérdida sistemática del valor de activos fijos a lo largo de su vida útil.' }
+            {
+                archivo: 'pagina 61.PNG',
+                titulo: 'Progresiones Aritméticas',
+                sub: 'Página 61',
+                desc: 'Sucesión numérica donde cada término se obtiene sumando una diferencia constante (d) al término anterior.',
+                ecuacion: 'u_n = a + (n - 1) · d',
+                campos: [
+                    { id: 'a', label: 'Primer Término (a)', val: 10 },
+                    { id: 'd', label: 'Diferencia Común (d)', val: 5 },
+                    { id: 'n', label: 'Posición del Término (n)', val: 6 }
+                ],
+                calcular: (v) => {
+                    const un = v.a + (v.n - 1) * v.d;
+                    return {
+                        detalle: `u_${v.n} = ${v.a} + (${v.n} - 1) × ${v.d}`,
+                        resultado: `Término u_${v.n} = ${un.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 63.PNG',
+                titulo: 'Suma de Términos (Progresión Aritmética)',
+                sub: 'Página 63',
+                desc: 'Cálculo de la sumatoria total de los n primeros términos de una progresión aritmética.',
+                ecuacion: 'S_n = (n / 2) · [2a + (n - 1) · d]',
+                campos: [
+                    { id: 'a', label: 'Primer Término (a)', val: 100 },
+                    { id: 'd', label: 'Incremento Constante (d)', val: 25 },
+                    { id: 'n', label: 'Número de Términos (n)', val: 8 }
+                ],
+                calcular: (v) => {
+                    const sn = (v.n / 2) * (2 * v.a + (v.n - 1) * v.d);
+                    return {
+                        detalle: `S_${v.n} = (${v.n}/2) × [2(${v.a}) + (${v.n}-1)(${v.d})]`,
+                        resultado: `Suma Total S_${v.n} = ${sn.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 69.PNG',
+                titulo: 'Progresiones Geométricas',
+                sub: 'Página 69',
+                desc: 'Sucesión donde cada término posterior se obtiene multiplicando el anterior por una razón constante (r).',
+                ecuacion: 'u_n = a · r^(n - 1)',
+                campos: [
+                    { id: 'a', label: 'Primer Término (a)', val: 5 },
+                    { id: 'r', label: 'Razón Geométrica (r)', val: 2 },
+                    { id: 'n', label: 'Posición (n)', val: 5 }
+                ],
+                calcular: (v) => {
+                    const un = v.a * Math.pow(v.r, v.n - 1);
+                    return {
+                        detalle: `u_${v.n} = ${v.a} × ${v.r}^(${v.n} - 1)`,
+                        resultado: `Término u_${v.n} = ${un.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 71.PNG',
+                titulo: 'Suma de Progresión Geométrica',
+                sub: 'Página 71',
+                desc: 'Expresión analítica para sumar los n términos de una serie geométrica finita.',
+                ecuacion: 'S_n = a · (r^n - 1) / (r - 1)',
+                campos: [
+                    { id: 'a', label: 'Primer Término (a)', val: 10 },
+                    { id: 'r', label: 'Razón Geométrica (r)', val: 1.5 },
+                    { id: 'n', label: 'Número de Términos (n)', val: 6 }
+                ],
+                calcular: (v) => {
+                    const sn = v.r !== 1 ? v.a * (Math.pow(v.r, v.n) - 1) / (v.r - 1) : v.a * v.n;
+                    return {
+                        detalle: `S_${v.n} = ${v.a} × (${v.r}^${v.n} - 1) / (${v.r} - 1)`,
+                        resultado: `Suma Total S_${v.n} = ${sn.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 95.PNG',
+                titulo: 'Interés Simple Ordinario',
+                sub: 'Página 95',
+                desc: 'Fórmula fundamental I = C · i · t para el cálculo del rendimiento lineal sobre el capital inicial.',
+                ecuacion: 'I = C · i · (t / 12)',
+                campos: [
+                    { id: 'c', label: 'Capital Principal ($ C)', val: 1000 },
+                    { id: 'i', label: 'Tasa Anual (% i)', val: 12 },
+                    { id: 't', label: 'Tiempo en Meses (t)', val: 8 }
+                ],
+                calcular: (v) => {
+                    const interes = v.c * (v.i / 100) * (v.t / 12);
+                    return {
+                        detalle: `I = $${v.c} × ${(v.i/100).toFixed(4)} × (${v.t}/12)`,
+                        resultado: `Interés (I) = $${interes.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 96.PNG',
+                titulo: 'Capital, Tasa y Tiempo en Interés Simple',
+                sub: 'Página 96',
+                desc: 'Despejes algebraicos para hallar el capital inicial (C), tasa de interés (i) o plazo (t).',
+                ecuacion: 'C = I / [i · (t / 12)]',
+                campos: [
+                    { id: 'I', label: 'Interés Generado ($ I)', val: 180 },
+                    { id: 'i', label: 'Tasa Anual (% i)', val: 15 },
+                    { id: 't', label: 'Tiempo en Meses (t)', val: 6 }
+                ],
+                calcular: (v) => {
+                    const denom = (v.i / 100) * (v.t / 12);
+                    const cap = denom > 0 ? v.I / denom : 0;
+                    return {
+                        detalle: `C = $${v.I} / [${(v.i/100).toFixed(4)} × (${v.t}/12)]`,
+                        resultado: `Capital Inicial (C) = $${cap.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 111.PNG',
+                titulo: 'Monto Futuro a Interés Simple',
+                sub: 'Página 111',
+                desc: 'Suma del capital inicial más los intereses devengados: M = C(1 + i · t).',
+                ecuacion: 'M = C · [1 + i · (t / 12)]',
+                campos: [
+                    { id: 'c', label: 'Capital Principal ($ C)', val: 2400 },
+                    { id: 'i', label: 'Tasa Anual (% i)', val: 9 },
+                    { id: 't', label: 'Tiempo en Meses (t)', val: 5 }
+                ],
+                calcular: (v) => {
+                    const m = v.c * (1 + (v.i / 100) * (v.t / 12));
+                    return {
+                        detalle: `M = $${v.c} × [1 + ${(v.i/100).toFixed(4)} × (${v.t}/12)]`,
+                        resultado: `Monto Futuro (M) = $${m.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 131.PNG',
+                titulo: 'Valor Presente a Interés Simple',
+                sub: 'Página 131',
+                desc: 'Actualización o descuento racional de un monto futuro hacia el momento presente: C = M / (1 + i · t).',
+                ecuacion: 'C = M / [1 + i · (t / 12)]',
+                campos: [
+                    { id: 'm', label: 'Monto Futuro ($ M)', val: 1500 },
+                    { id: 'i', label: 'Tasa Anual (% i)', val: 12 },
+                    { id: 't', label: 'Tiempo Anticipado (Meses)', val: 6 }
+                ],
+                calcular: (v) => {
+                    const c = v.m / (1 + (v.i / 100) * (v.t / 12));
+                    return {
+                        detalle: `C = $${v.m} / [1 + ${(v.i/100).toFixed(4)} × (${v.t}/12)]`,
+                        resultado: `Valor Presente (C) = $${c.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 133.PNG',
+                titulo: 'Descuento Comercial Bancario',
+                sub: 'Página 133',
+                desc: 'Rebaja aplicada sobre el valor nominal de un documento antes de su vencimiento: D = M · d · t.',
+                ecuacion: 'D = M · d · (t / 360)',
+                campos: [
+                    { id: 'm', label: 'Valor Nominal ($ M)', val: 5000 },
+                    { id: 'd', label: 'Tasa Descuento Anual (% d)', val: 18 },
+                    { id: 't', label: 'Días antes del Vencimiento', val: 90 }
+                ],
+                calcular: (v) => {
+                    const desc = v.m * (v.d / 100) * (v.t / 360);
+                    return {
+                        detalle: `D = $${v.m} × ${(v.d/100).toFixed(4)} × (${v.t}/360)`,
+                        resultado: `Descuento (D) = $${desc.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 134.PNG',
+                titulo: 'Valor Comercial o Efectivo',
+                sub: 'Página 134',
+                desc: 'Valor líquido recibido tras deducir el descuento bancario: P = M(1 - d · t).',
+                ecuacion: 'P = M · [1 - d · (t / 360)]',
+                campos: [
+                    { id: 'm', label: 'Valor Nominal ($ M)', val: 5000 },
+                    { id: 'd', label: 'Tasa Descuento Anual (% d)', val: 18 },
+                    { id: 't', label: 'Días antes del Vencimiento', val: 90 }
+                ],
+                calcular: (v) => {
+                    const p = v.m * (1 - (v.d / 100) * (v.t / 360));
+                    return {
+                        detalle: `P = $${v.m} × [1 - ${(v.d/100).toFixed(4)} × (${v.t}/360)]`,
+                        resultado: `Valor Líquido (P) = $${p.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 151.jpg',
+                titulo: 'Ecuaciones de Valor Equivalente',
+                sub: 'Página 151',
+                desc: 'Igualación de conjuntos de obligaciones financieras en una fecha focal común.',
+                ecuacion: 'X = D1(1 + i·t1) + D2 / (1 + i·t2)',
+                campos: [
+                    { id: 'd1', label: 'Deuda Pasada ($ D1, 3 meses antes)', val: 1000 },
+                    { id: 'd2', label: 'Deuda Futura ($ D2, 4 meses después)', val: 2000 },
+                    { id: 'i', label: 'Tasa Acuerdo Anual (% i)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const tasa = v.i / 100;
+                    const x = v.d1 * (1 + tasa * (3 / 12)) + v.d2 / (1 + tasa * (4 / 12));
+                    return {
+                        detalle: `X = $${v.d1}(1 + ${tasa}×3/12) + $${v.d2}/(1 + ${tasa}×4/12)`,
+                        resultado: `Pago Único Focal (X) = $${x.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 168.PNG',
+                titulo: 'Interés Compuesto (Monto Futuro)',
+                sub: 'Página 168',
+                desc: 'Capitalización periódica de intereses donde los intereses generan nuevos intereses: M = C(1 + i/p)^(np).',
+                ecuacion: 'M = C · (1 + i / 12)^n',
+                campos: [
+                    { id: 'c', label: 'Capital Inicial ($ C)', val: 3000 },
+                    { id: 'i', label: 'Tasa Nominal Anual (% i)', val: 12 },
+                    { id: 'n', label: 'Meses Capitalizables (n)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const m = v.c * Math.pow(1 + (v.i / 100) / 12, v.n);
+                    return {
+                        detalle: `M = $${v.c} × (1 + ${((v.i/100)/12).toFixed(4)})^${v.n}`,
+                        resultado: `Monto Compuesto (M) = $${m.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 178.PNG',
+                titulo: 'Tasa Efectiva y Nominal Equivalente',
+                sub: 'Página 178',
+                desc: 'Conversión entre tasas nominales capitalizables y tasas efectivas anuales equivalentes.',
+                ecuacion: 'e = (1 + j / m)^m - 1',
+                campos: [
+                    { id: 'j', label: 'Tasa Nominal Anual (% j)', val: 12 },
+                    { id: 'm', label: 'Capitalizaciones por Año (m)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const ef = v.m > 0 ? (Math.pow(1 + (v.j / 100) / v.m, v.m) - 1) * 100 : 0;
+                    return {
+                        detalle: `e = (1 + ${(v.j/100).toFixed(4)} / ${v.m})^${v.m} - 1`,
+                        resultado: `Tasa Efectiva Anual = ${ef.toFixed(4)}%`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 230.PNG',
+                titulo: 'Valor Presente a Interés Compuesto',
+                sub: 'Página 230',
+                desc: 'Descuento compuesto de un capital futuro hacia el presente: C = M(1 + i/p)^(-np).',
+                ecuacion: 'C = M · (1 + i / 12)^(-n)',
+                campos: [
+                    { id: 'm', label: 'Monto Futuro ($ M)', val: 5000 },
+                    { id: 'i', label: 'Tasa Nominal Anual (% i)', val: 12 },
+                    { id: 'n', label: 'Meses de Descuento (n)', val: 18 }
+                ],
+                calcular: (v) => {
+                    const c = v.m * Math.pow(1 + (v.i / 100) / 12, -v.n);
+                    return {
+                        detalle: `C = $${v.m} × (1 + ${((v.i/100)/12).toFixed(4)})^(-${v.n})`,
+                        resultado: `Valor Presente (C) = $${c.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 240.PNG',
+                titulo: 'Cálculo del Tiempo (n) en Interés Compuesto',
+                sub: 'Página 240',
+                desc: 'Aplicación de logaritmos para determinar el número de periodos de capitalización.',
+                ecuacion: 'n = ln(M / C) / ln(1 + i / 12)',
+                campos: [
+                    { id: 'c', label: 'Capital Inicial ($ C)', val: 2000 },
+                    { id: 'm', label: 'Monto Objetivo ($ M)', val: 2600 },
+                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const n = (v.c > 0 && v.m > 0 && ip > 0) ? Math.log(v.m / v.c) / Math.log(1 + ip) : 0;
+                    return {
+                        detalle: `n = ln(${v.m} / ${v.c}) / ln(1 + ${ip.toFixed(4)})`,
+                        resultado: `Plazo (n) = ${n.toFixed(2)} meses`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 249.PNG',
+                titulo: 'Cálculo de la Tasa (i) en Interés Compuesto',
+                sub: 'Página 249',
+                desc: 'Determinación de la tasa periódica de rendimiento o costo financiero.',
+                ecuacion: 'i_p = (M / C)^(1 / n) - 1',
+                campos: [
+                    { id: 'c', label: 'Capital Inicial ($ C)', val: 1000 },
+                    { id: 'm', label: 'Monto Final ($ M)', val: 1268.24 },
+                    { id: 'n', label: 'Número de Periodos (n)', val: 24 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.c > 0 && v.n > 0) ? (Math.pow(v.m / v.c, 1 / v.n) - 1) * 100 : 0;
+                    return {
+                        detalle: `i_p = (${v.m} / ${v.c})^(1/${v.n}) - 1`,
+                        resultado: `Tasa Periódica = ${ip.toFixed(4)}% (Anual: ${(ip*12).toFixed(2)}%)`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 314.PNG',
+                titulo: 'Anualidades Ordinarias (Monto)',
+                sub: 'Página 314',
+                desc: 'Acumulación futura de una serie uniforme de pagos realizados al final de cada periodo.',
+                ecuacion: 'M = R · [(1 + i_p)^n - 1] / i_p',
+                campos: [
+                    { id: 'r', label: 'Renta Periódica ($ R)', val: 500 },
+                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 },
+                    { id: 'n', label: 'Número de Pagos (n)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const m = ip > 0 ? v.r * (Math.pow(1 + ip, v.n) - 1) / ip : v.r * v.n;
+                    return {
+                        detalle: `M = $${v.r} × [(1 + ${ip.toFixed(4)})^${v.n} - 1] / ${ip.toFixed(4)}`,
+                        resultado: `Monto Acumulado (M) = $${m.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 317.PNG',
+                titulo: 'Anualidades Ordinarias (Valor Presente)',
+                sub: 'Página 317',
+                desc: 'Valor actual de una serie de rentas periódicas vencidas.',
+                ecuacion: 'C = R · [1 - (1 + i_p)^(-n)] / i_p',
+                campos: [
+                    { id: 'r', label: 'Renta Periódica ($ R)', val: 800 },
+                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 },
+                    { id: 'n', label: 'Número de Pagos (n)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const c = ip > 0 ? v.r * (1 - Math.pow(1 + ip, -v.n)) / ip : v.r * v.n;
+                    return {
+                        detalle: `C = $${v.r} × [1 - (1 + ${ip.toFixed(4)})^(-${v.n})] / ${ip.toFixed(4)}`,
+                        resultado: `Valor Presente (C) = $${c.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 323.PNG',
+                titulo: 'Cálculo de la Renta (R) en Anualidades',
+                sub: 'Página 323',
+                desc: 'Determinación de la cuota periódica uniforme conocida la deuda o el monto objetivo.',
+                ecuacion: 'R = C · i_p / [1 - (1 + i_p)^(-n)]',
+                campos: [
+                    { id: 'c', label: 'Valor de la Deuda ($ C)', val: 10000 },
+                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 },
+                    { id: 'n', label: 'Número de Cuotas (n)', val: 24 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const denom = 1 - Math.pow(1 + ip, -v.n);
+                    const r = (ip > 0 && denom > 0) ? (v.c * ip) / denom : (v.n > 0 ? v.c / v.n : 0);
+                    return {
+                        detalle: `R = ($${v.c} × ${ip.toFixed(4)}) / [1 - (1 + ${ip.toFixed(4)})^(-${v.n})]`,
+                        resultado: `Cuota Periódica (R) = $${r.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 328.PNG',
+                titulo: 'Número de Pagos en Anualidades',
+                sub: 'Página 328',
+                desc: 'Cálculo logarítmico del plazo o cantidad de cuotas periódicas.',
+                ecuacion: 'n = -ln(1 - C·i_p / R) / ln(1 + i_p)',
+                campos: [
+                    { id: 'c', label: 'Deuda Inicial ($ C)', val: 6000 },
+                    { id: 'r', label: 'Cuota Mensual ($ R)', val: 550 },
+                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const arg = v.r > 0 ? 1 - (v.c * ip) / v.r : 0;
+                    const n = (arg > 0 && ip > 0) ? -Math.log(arg) / Math.log(1 + ip) : 0;
+                    return {
+                        detalle: `n = -ln(1 - ${v.c}×${ip.toFixed(4)}/${v.r}) / ln(1 + ${ip.toFixed(4)})`,
+                        resultado: arg > 0 ? `Número de Pagos (n) = ${n.toFixed(2)} cuotas` : 'Cuota insuficiente para cubrir intereses'
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 371.PNG',
+                titulo: 'Anualidades Anticipadas (Monto)',
+                sub: 'Página 371',
+                desc: 'Monto acumulado cuando los pagos se realizan al inicio de cada periodo.',
+                ecuacion: 'M = R(1 + i_p) · [(1 + i_p)^n - 1] / i_p',
+                campos: [
+                    { id: 'r', label: 'Depósito Anticipado ($ R)', val: 1500 },
+                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 24 },
+                    { id: 'n', label: 'Número de Depósitos (n)', val: 24 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const m = ip > 0 ? v.r * (1 + ip) * (Math.pow(1 + ip, v.n) - 1) / ip : v.r * v.n;
+                    return {
+                        detalle: `M = $${v.r}(1 + ${ip.toFixed(4)}) × [(1 + ${ip.toFixed(4)})^${v.n} - 1] / ${ip.toFixed(4)}`,
+                        resultado: `Monto Anticipado (M) = $${m.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 376.PNG',
+                titulo: 'Anualidades Anticipadas (Valor Presente)',
+                sub: 'Página 376',
+                desc: 'Valor presente de una serie de rentas pagadas por adelantado.',
+                ecuacion: 'C = R(1 + i_p) · [1 - (1 + i_p)^(-n)] / i_p',
+                campos: [
+                    { id: 'r', label: 'Renta Anticipada ($ R)', val: 600 },
+                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 },
+                    { id: 'n', label: 'Número de Pagos (n)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const c = ip > 0 ? v.r * (1 + ip) * (1 - Math.pow(1 + ip, -v.n)) / ip : v.r * v.n;
+                    return {
+                        detalle: `C = $${v.r}(1 + ${ip.toFixed(4)}) × [1 - (1 + ${ip.toFixed(4)})^(-${v.n})] / ${ip.toFixed(4)}`,
+                        resultado: `Valor Presente (C) = $${c.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 402.PNG',
+                titulo: 'Anualidades Diferidas',
+                sub: 'Página 402',
+                desc: 'Valoración de series de pagos que inician después de transcurrido un periodo de gracia.',
+                ecuacion: 'VP = R · [1 - (1 + i_p)^(-n)] / i_p · (1 + i_p)^(-k)',
+                campos: [
+                    { id: 'r', label: 'Renta Periódica ($ R)', val: 1000 },
+                    { id: 'n', label: 'Número de Pagos (n)', val: 12 },
+                    { id: 'k', label: 'Meses de Gracia (k)', val: 4 }
+                ],
+                calcular: (v) => {
+                    const ip = 0.12 / 12;
+                    const vp = v.r * ((1 - Math.pow(1 + ip, -v.n)) / ip) * Math.pow(1 + ip, -v.k);
+                    return {
+                        detalle: `Con tasa ref. 12% anual (i_p=1%), n=${v.n}, gracia k=${v.k}`,
+                        resultado: `Valor Presente Diferido = $${vp.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 407.PNG',
+                titulo: 'Perpetuidades y Rentas Indefinidas',
+                sub: 'Página 407',
+                desc: 'Valor presente de una serie de pagos periódicos de duración infinita: VP = R / i.',
+                ecuacion: 'VP = R / (i / 12)',
+                campos: [
+                    { id: 'r', label: 'Renta Mensual Perpetua ($ R)', val: 500 },
+                    { id: 'i', label: 'Tasa Nominal Anual (% i)', val: 10 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const vp = ip > 0 ? v.r / ip : 0;
+                    return {
+                        detalle: `VP = $${v.r} / ${ip.toFixed(5)}`,
+                        resultado: `Fondo Perpetuo (VP) = $${vp.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 422.PNG',
+                titulo: 'Amortización de Deudas',
+                sub: 'Página 422',
+                desc: 'Distribución de cada cuota periódica entre abono a capital e intereses sobre saldos.',
+                ecuacion: 'Interés_1 = C · i_p  |  Abono_1 = R - Interés_1',
+                campos: [
+                    { id: 'c', label: 'Saldo Deuda ($ C)', val: 8000 },
+                    { id: 'r', label: 'Cuota Mensual ($ R)', val: 750 },
+                    { id: 'i', label: 'Tasa Anual (% i)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const int1 = v.c * ip;
+                    const abono1 = v.r - int1;
+                    return {
+                        detalle: `Int_1 = $${int1.toFixed(2)} | Abono Capital_1 = $${abono1.toFixed(2)}`,
+                        resultado: `Nuevo Saldo = $${(v.c - abono1).toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 430.PNG',
+                titulo: 'Fondos de Amortización',
+                sub: 'Página 430',
+                desc: 'Acumulación de depósitos periódicos destinados a liquidar una obligación futura.',
+                ecuacion: 'R = M · i_p / [(1 + i_p)^n - 1]',
+                campos: [
+                    { id: 'm', label: 'Deuda Futura a Cubrir ($ M)', val: 15000 },
+                    { id: 'i', label: 'Tasa Anual Rendimiento (% i)', val: 12 },
+                    { id: 'n', label: 'Meses de Ahorro (n)', val: 18 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const denom = Math.pow(1 + ip, v.n) - 1;
+                    const r = (ip > 0 && denom > 0) ? (v.m * ip) / denom : (v.n > 0 ? v.m / v.n : 0);
+                    return {
+                        detalle: `R = ($${v.m} × ${ip.toFixed(4)}) / [(1 + ${ip.toFixed(4)})^${v.n} - 1]`,
+                        resultado: `Depósito al Fondo (R) = $${r.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                archivo: 'pagina 441.PNG',
+                titulo: 'Depreciación y Valor en Libros',
+                sub: 'Página 441',
+                desc: 'Pérdida sistemática del valor de activos fijos a lo largo de su vida útil (Línea Recta).',
+                ecuacion: 'D = (C - S) / n',
+                campos: [
+                    { id: 'c', label: 'Costo Original Activo ($ C)', val: 20000 },
+                    { id: 's', label: 'Valor de Salvamento ($ S)', val: 2000 },
+                    { id: 'n', label: 'Vida Útil en Años (n)', val: 5 }
+                ],
+                calcular: (v) => {
+                    const dep = v.n > 0 ? (v.c - v.s) / v.n : 0;
+                    return {
+                        detalle: `D = ($${v.c} - $${v.s}) / ${v.n} años`,
+                        resultado: `Depreciación Anual (D) = $${dep.toFixed(2)}`
+                    };
+                }
+            }
         ];
 
         // ESTADO SEPARADO POR UNIDAD
         let unidadActiva = 'u1';
         let regimenU2Actual = 'anualidad-ordinaria';
+        let indiceFormulaU1Actual = 0;
         let ultimoCalculoU1 = {};
         let ultimoCalculoU2 = {};
         let ultimoCronogramaU2 = [];
@@ -2082,9 +2708,9 @@
             if (!grid) return;
 
             grid.innerHTML = CATALOGO_FORMULAS_U1.map((item, index) => `
-                <div class="tarjeta-formula-item" onclick="seleccionarFormulaU1(${index})">
-                    <h5>${item.titulo}</h5>
-                    <span>${item.sub}</span>
+                <div class="tarjeta-formula-item" id="tarjeta-formula-u1-${index}" onclick="seleccionarFormulaU1(${index})">
+                    <h5>${index + 1}. ${item.titulo}</h5>
+                    <span>${item.sub} • Incluye Simulador Básico</span>
                 </div>
             `).join('');
 
@@ -2095,13 +2721,58 @@
             const item = CATALOGO_FORMULAS_U1[indice];
             if (!item) return;
 
+            indiceFormulaU1Actual = indice;
+
+            document.querySelectorAll('#grid-formulas-u1 .tarjeta-formula-item').forEach(el => el.classList.remove('activa'));
+            const tarjetaActiva = document.getElementById(`tarjeta-formula-u1-${indice}`);
+            if (tarjetaActiva) tarjetaActiva.classList.add('activa');
+
             const urlImagen = BASE_URL_FORMULAS_U1 + encodeURIComponent(item.archivo);
             const contenedor = document.getElementById('contenedor-visual-u1');
             contenedor.innerHTML = `
-                <img src="${urlImagen}" alt="${item.titulo}" class="imagen-formula-desplegada" onclick="abrirLightbox(this.src)" onerror="this.outerHTML='<div class=\\'formula-matematica-grande\\'>${item.titulo} (${item.archivo})</div>'">
+                <img src="${urlImagen}" alt="${item.titulo}" class="imagen-formula-desplegada" onclick="enfocarSimuladorFormulaU1()" title="Haz clic para usar su simulador abajo" onerror="this.outerHTML='<div class=\\'formula-matematica-grande\\' onclick=\\'enfocarSimuladorFormulaU1()\\'>${item.ecuacion}</div>'">
             `;
-            document.getElementById('titulo-formula-u1').textContent = `${item.titulo} (${item.sub})`;
+            document.getElementById('titulo-formula-u1').textContent = `${indice + 1}. ${item.titulo} (${item.sub})`;
             document.getElementById('concepto-formula-u1').textContent = item.desc;
+
+            // Renderizar el simulador básico correspondiente a este concepto
+            document.getElementById('titulo-sim-formula-u1').textContent = `Simulador Básico #${indice + 1}: ${item.titulo}`;
+            document.getElementById('ecuacion-sim-formula-u1').textContent = item.ecuacion;
+
+            const contenedorInputs = document.getElementById('inputs-sim-formula-u1');
+            contenedorInputs.innerHTML = item.campos.map(campo => `
+                <div class="campo-sim-formula">
+                    <label for="sim-f-u1-${campo.id}">${campo.label}:</label>
+                    <input type="number" id="sim-f-u1-${campo.id}" value="${campo.val}" step="any" oninput="ejecutarSimuladorFormulaU1()">
+                </div>
+            `).join('');
+
+            ejecutarSimuladorFormulaU1();
+        }
+
+        function ejecutarSimuladorFormulaU1() {
+            const item = CATALOGO_FORMULAS_U1[indiceFormulaU1Actual];
+            if (!item) return;
+
+            const valores = {};
+            item.campos.forEach(campo => {
+                const el = document.getElementById(`sim-f-u1-${campo.id}`);
+                valores[campo.id] = el ? (parseFloat(el.value) || 0) : campo.val;
+            });
+
+            const salida = item.calcular(valores);
+            document.getElementById('detalle-sim-formula-u1').textContent = salida.detalle;
+            document.getElementById('resultado-sim-formula-u1').textContent = salida.resultado;
+        }
+
+        function enfocarSimuladorFormulaU1() {
+            const caja = document.getElementById('contenedor-simulador-formula-u1');
+            if (!caja) return;
+            caja.classList.add('destello');
+            caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const primerInput = caja.querySelector('input');
+            if (primerInput) primerInput.focus();
+            setTimeout(() => caja.classList.remove('destello'), 1400);
         }
 
         function iniciarUnidad(unidad) {
@@ -2124,7 +2795,7 @@
 
                 document.getElementById('subtitulo-nav-simulador').textContent = 'Unidad 1 • Interés Simple e Inversiones';
                 document.getElementById('subtitulo-nav-teoria').textContent = 'Unidad 1 • Fundamentos e Historial de Simulaciones';
-                document.getElementById('subtitulo-nav-formulas').textContent = 'Unidad 1 • Ecuaciones e Imágenes';
+                document.getElementById('subtitulo-nav-formulas').textContent = 'Unidad 1 • Ecuaciones, Imágenes y 27 Simuladores Básicos';
             } else {
                 simU1.classList.add('oculto');
                 simU2.classList.remove('oculto');
