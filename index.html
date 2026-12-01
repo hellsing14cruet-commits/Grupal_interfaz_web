@@ -302,6 +302,116 @@
             margin-bottom: 20px;
         }
 
+        /* SIMULADOR GRÁFICO DIAGRAMA DE TIEMPO REAL - UNIDAD 1 */
+        .panel-diagrama-u1 {
+            border: 1px solid var(--green-money);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(46, 204, 113, 0.12);
+            transition: box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .panel-diagrama-u1.resaltado {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 32px rgba(46, 204, 113, 0.45);
+        }
+
+        .cabecera-diagrama-u1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .cabecera-diagrama-u1 h3 {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .acciones-diagrama-u1 {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-conectar-ejercicios {
+            background: linear-gradient(135deg, rgba(214, 175, 55, 0.2), rgba(46, 204, 113, 0.2));
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-conectar-ejercicios:hover {
+            background: var(--gold-primary);
+            color: #040907;
+            transform: translateY(-2px);
+        }
+
+        .lienzo-diagrama-tiempo {
+            background: #020604;
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 16px;
+            overflow-x: auto;
+            margin-bottom: 14px;
+        }
+
+        .lienzo-diagrama-tiempo svg {
+            width: 100%;
+            min-width: 720px;
+            height: 290px;
+            display: block;
+        }
+
+        .leyenda-diagrama-u1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: rgba(4, 9, 7, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 12px;
+        }
+
+        .grupo-leyenda-items {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .item-leyenda {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .punto-leyenda {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .resumen-linea-tiempo {
+            color: var(--gold-light);
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
         /* SELECTOR INTERNO DE SUBTEMAS UNIDAD 2 */
         .selector-regimen-bar {
             display: flex;
@@ -707,6 +817,11 @@
             transform: translateY(-3px);
         }
 
+        .tarjeta-ejercicio.activa-diagrama {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 18px rgba(214, 175, 55, 0.25);
+        }
+
         .tarjeta-ejercicio h4 {
             color: var(--gold-primary);
             font-size: 16px;
@@ -718,6 +833,12 @@
             color: var(--text-muted);
             line-height: 1.5;
             margin-bottom: 15px;
+        }
+
+        .botones-tarjeta-ejercicio {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
         .btn-cargar-caso {
@@ -736,6 +857,24 @@
         .btn-cargar-caso:hover {
             background: var(--green-money);
             color: #000;
+        }
+
+        .btn-cargar-diagrama {
+            background: rgba(214, 175, 55, 0.14);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-cargar-diagrama:hover {
+            background: var(--gold-primary);
+            color: #040907;
         }
 
         /* INTEGRANTES Y DOCENTE */
@@ -1189,7 +1328,7 @@
             </div>
         </header>
 
-        <!-- VISTA EXCLUSIVA UNIDAD 1 (INTACTA) -->
+        <!-- VISTA EXCLUSIVA UNIDAD 1 -->
         <div id="bloque-simulador-u1">
             <div class="workspace-grid">
                 <div class="panel-modulo">
@@ -1267,35 +1406,76 @@
                 </div>
             </div>
 
-            <div class="panel-modulo">
+            <!-- SIMULADOR GRÁFICO: DIAGRAMA DE TIEMPO EN TIEMPO REAL (CONECTADO A VARIABLES Y EJERCICIOS) -->
+            <div class="panel-modulo panel-diagrama-u1" id="panel-diagrama-tiempo-u1">
+                <div class="cabecera-diagrama-u1">
+                    <div>
+                        <h3>Simulador Gráfico: Diagrama de Tiempo en Tiempo Real</h3>
+                        <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">
+                            Visualización dinámica de flujos financieros sincronizada con la Consola de Variables y Ejercicios Prácticos.
+                        </p>
+                    </div>
+                    <div class="acciones-diagrama-u1">
+                        <button class="btn-conectar-ejercicios" onclick="conectarConEjerciciosU1()">
+                            🔗 Conectar con Ejercicios Prácticos ↓
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lienzo-diagrama-tiempo">
+                    <svg id="svg-diagrama-tiempo-u1" viewBox="0 0 900 290" preserveAspectRatio="xMidYMid meet"></svg>
+                </div>
+
+                <div class="leyenda-diagrama-u1">
+                    <div class="grupo-leyenda-items">
+                        <span class="item-leyenda"><span class="punto-leyenda" style="background: #e74c3c;"></span> Egreso / Capital Inicial (t = 0)</span>
+                        <span class="item-leyenda"><span class="punto-leyenda" style="background: #d4af37;"></span> Evolución Intermedia (M_k)</span>
+                        <span class="item-leyenda"><span class="punto-leyenda" style="background: #2ecc71;"></span> Ingreso / Monto Futuro (t = n)</span>
+                    </div>
+                    <div class="resumen-linea-tiempo" id="resumen-diagrama-u1">
+                        t = 0: -$1,000.00  ⟶  t = 8 meses: +$1,080.00 (I = $80.00)
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-modulo" id="seccion-ejercicios-u1">
                 <h3>Ejercicios Prácticos de Diapositivas (Semana 1 - 3)</h3>
                 <p style="color: var(--text-muted); font-size: 13px;">
-                    Carga de manera instantánea los datos de los ejercicios resueltos en clases para comprobar los resultados analíticos.
+                    Carga de manera instantánea los datos de los ejercicios resueltos en clases para comprobar los resultados analíticos y graficar su diagrama de tiempo.
                 </p>
 
                 <div class="contenedor-ejercicios-grid">
-                    <div class="tarjeta-ejercicio">
+                    <div class="tarjeta-ejercicio" id="card-caso-1">
                         <div>
                             <h4>Préstamo Comercial (8 Meses)</h4>
                             <p>Capital: $1,000. Tasa: 12% anual. Plazo: 8 meses. Evalúa el interés generado y el monto acumulado.</p>
                         </div>
-                        <button class="btn-cargar-caso" onclick="cargarCaso(1000, 12, 8, 'meses')">Cargar Caso $1,000 (8 Meses)</button>
+                        <div class="botones-tarjeta-ejercicio">
+                            <button class="btn-cargar-caso" onclick="cargarCaso(1000, 12, 8, 'meses', false, 'card-caso-1')">Cargar Caso $1,000 (8 Meses)</button>
+                            <button class="btn-cargar-diagrama" onclick="cargarCaso(1000, 12, 8, 'meses', true, 'card-caso-1')">📊 Graficar en Diagrama de Tiempo</button>
+                        </div>
                     </div>
 
-                    <div class="tarjeta-ejercicio">
+                    <div class="tarjeta-ejercicio" id="card-caso-2">
                         <div>
                             <h4>Inversión de Capital ($2,400)</h4>
                             <p>Inversión de $2,400 al 9% anual simple durante 5 meses. Calcula la ganancia y el monto al vencimiento.</p>
                         </div>
-                        <button class="btn-cargar-caso" onclick="cargarCaso(2400, 9, 5, 'meses')">Cargar Caso $2,400 (5 Meses)</button>
+                        <div class="botones-tarjeta-ejercicio">
+                            <button class="btn-cargar-caso" onclick="cargarCaso(2400, 9, 5, 'meses', false, 'card-caso-2')">Cargar Caso $2,400 (5 Meses)</button>
+                            <button class="btn-cargar-diagrama" onclick="cargarCaso(2400, 9, 5, 'meses', true, 'card-caso-2')">📊 Graficar en Diagrama de Tiempo</button>
+                        </div>
                     </div>
 
-                    <div class="tarjeta-ejercicio">
+                    <div class="tarjeta-ejercicio" id="card-caso-3">
                         <div>
                             <h4>Cálculo con Días Exactos ($40,000)</h4>
                             <p>Capital de $40,000 en 1 año, 7 meses y 21 días (equivalente a 591 días comerciales) al 24% anual.</p>
                         </div>
-                        <button class="btn-cargar-caso" onclick="cargarCaso(40000, 24, 591, 'dias')">Cargar Caso $40,000 (591 Días)</button>
+                        <div class="botones-tarjeta-ejercicio">
+                            <button class="btn-cargar-caso" onclick="cargarCaso(40000, 24, 591, 'dias', false, 'card-caso-3')">Cargar Caso $40,000 (591 Días)</button>
+                            <button class="btn-cargar-diagrama" onclick="cargarCaso(40000, 24, 591, 'dias', true, 'card-caso-3')">📊 Graficar en Diagrama de Tiempo</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1978,7 +2158,7 @@
             }
         }
 
-        // MOTOR Y TABLA UNIDAD 1 (INTACTOS)
+        // MOTOR Y DIAGRAMA DE TIEMPO REAL UNIDAD 1
         function ejecutarMotorCalculo() {
             const C = parseFloat(document.getElementById('val-capital').value) || 0;
             const i = (parseFloat(document.getElementById('val-tasa').value) || 0) / 100;
@@ -2012,15 +2192,122 @@
                 interes: interes.toFixed(2),
                 monto: monto.toFixed(2)
             };
+
+            renderizarDiagramaTiempoU1(C, i, n, base, interes, monto);
         }
 
-        function cargarCaso(capital, tasa, plazo, base) {
+        function renderizarDiagramaTiempoU1(C, i, n, base, interes, monto) {
+            const svg = document.getElementById('svg-diagrama-tiempo-u1');
+            const resumen = document.getElementById('resumen-diagrama-u1');
+            if (!svg) return;
+
+            const etiquetaUnidad = base === 'meses' ? 'meses' : (base === 'anos' ? 'años' : 'días');
+            const unidadSingular = base === 'meses' ? 'Mes' : (base === 'anos' ? 'Año' : 'Día');
+
+            const x0 = 110;
+            const xEnd = 790;
+            const yAxis = 155;
+
+            const fmtC = '$' + C.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const fmtM = '$' + monto.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const fmtI = '$' + interes.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            let nodosHTML = '';
+            const pasosVisuales = n > 0 ? Math.min(Math.max(Math.round(n), 1), 8) : 1;
+
+            for (let s = 1; s < pasosVisuales; s++) {
+                const frac = s / pasosVisuales;
+                const xPos = x0 + frac * (xEnd - x0);
+                const tVal = Math.round(n * frac);
+                const mIntermedio = C + interes * frac;
+                const fmtMid = '$' + mIntermedio.toLocaleString('en-US', { maximumFractionDigits: 0 });
+
+                nodosHTML += `
+                    <line x1="${xPos}" y1="${yAxis - 8}" x2="${xPos}" y2="${yAxis + 8}" stroke="#d4af37" stroke-width="2" />
+                    <circle cx="${xPos}" cy="${yAxis}" r="4.5" fill="#d4af37" />
+                    <text x="${xPos}" y="${yAxis + 25}" fill="#9ab3a6" font-size="11" font-family="monospace" text-anchor="middle">t=${tVal}</text>
+                    <text x="${xPos}" y="${yAxis - 16}" fill="#f3e5ab" font-size="10.5" font-family="monospace" text-anchor="middle">${fmtMid}</text>
+                `;
+            }
+
+            svg.innerHTML = `
+                <defs>
+                    <marker id="flecha-roja" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                        <path d="M0,0 L10,5 L0,10 z" fill="#e74c3c" />
+                    </marker>
+                    <marker id="flecha-verde" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                        <path d="M0,0 L10,5 L0,10 z" fill="#2ecc71" />
+                    </marker>
+                </defs>
+
+                <!-- Encabezado de parámetros dentro del diagrama -->
+                <rect x="20" y="12" width="860" height="32" rx="8" fill="rgba(214, 175, 55, 0.08)" stroke="rgba(214, 175, 55, 0.3)" />
+                <text x="450" y="33" fill="#f3e5ab" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">
+                    Tasa Nominal: ${(i * 100).toFixed(2)}% anual  |  Plazo (n): ${n} ${etiquetaUnidad}  |  Interés Simple (I): ${fmtI}
+                </text>
+
+                <!-- Eje horizontal de tiempo -->
+                <line x1="${x0 - 20}" y1="${yAxis}" x2="${xEnd + 20}" y2="${yAxis}" stroke="#d4af37" stroke-width="3" />
+
+                <!-- Nodo t = 0: Capital Principal (Flecha hacia abajo / egreso) -->
+                <circle cx="${x0}" cy="${yAxis}" r="7" fill="#e74c3c" />
+                <line x1="${x0}" y1="${yAxis + 8}" x2="${x0}" y2="${yAxis + 72}" stroke="#e74c3c" stroke-width="3" marker-end="url(#flecha-roja)" />
+                <text x="${x0}" y="${yAxis - 14}" fill="#ffffff" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">t = 0</text>
+                <text x="${x0}" y="${yAxis + 94}" fill="#e74c3c" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">Capital (C)</text>
+                <text x="${x0}" y="${yAxis + 112}" fill="#ffffff" font-size="14" font-weight="bold" font-family="monospace" text-anchor="middle">-${fmtC}</text>
+
+                <!-- Divisiones intermedias de tiempo -->
+                ${nodosHTML}
+
+                <!-- Arco superior de capitalización simple -->
+                <path d="M ${x0} ${yAxis - 34} Q 450 52 ${xEnd} ${yAxis - 86}" fill="none" stroke="rgba(46, 204, 113, 0.45)" stroke-width="2" stroke-dasharray="6,5" />
+                <text x="450" y="72" fill="#2ecc71" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">
+                    + Interés Devengado: ${fmtI} (${unidadSingular} 0 → ${n})
+                </text>
+
+                <!-- Nodo t = n: Monto Futuro (Flecha hacia arriba / ingreso) -->
+                <circle cx="${xEnd}" cy="${yAxis}" r="7" fill="#2ecc71" />
+                <line x1="${xEnd}" y1="${yAxis - 8}" x2="${xEnd}" y2="${yAxis - 74}" stroke="#2ecc71" stroke-width="3" marker-end="url(#flecha-verde)" />
+                <text x="${xEnd}" y="${yAxis + 24}" fill="#ffffff" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">t = ${n} ${etiquetaUnidad}</text>
+                <text x="${xEnd}" y="${yAxis - 102}" fill="#2ecc71" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">Monto Futuro (M)</text>
+                <text x="${xEnd}" y="${yAxis - 84}" fill="#f3e5ab" font-size="14" font-weight="bold" font-family="monospace" text-anchor="middle">+${fmtM}</text>
+            `;
+
+            if (resumen) {
+                resumen.textContent = `t = 0: -${fmtC}  ⟶  t = ${n} ${etiquetaUnidad}: +${fmtM} (I = ${fmtI})`;
+            }
+        }
+
+        function conectarConEjerciciosU1() {
+            const seccionEjercicios = document.getElementById('seccion-ejercicios-u1');
+            if (seccionEjercicios) {
+                seccionEjercicios.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function cargarCaso(capital, tasa, plazo, base, enfocarDiagrama = false, idTarjeta = null) {
             document.getElementById('val-capital').value = capital;
             document.getElementById('val-tasa').value = tasa;
             document.getElementById('val-plazo').value = plazo;
             document.getElementById('val-base').value = base;
             ejecutarMotorCalculo();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.querySelectorAll('#seccion-ejercicios-u1 .tarjeta-ejercicio').forEach(t => t.classList.remove('activa-diagrama'));
+            if (idTarjeta) {
+                const tarjeta = document.getElementById(idTarjeta);
+                if (tarjeta) tarjeta.classList.add('activa-diagrama');
+            }
+
+            if (enfocarDiagrama) {
+                const panelDiagrama = document.getElementById('panel-diagrama-tiempo-u1');
+                if (panelDiagrama) {
+                    panelDiagrama.classList.add('resaltado');
+                    panelDiagrama.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setTimeout(() => panelDiagrama.classList.remove('resaltado'), 1600);
+                }
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         }
 
         function guardarHistorialOriginalU1() {
