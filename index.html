@@ -302,6 +302,44 @@
             margin-bottom: 20px;
         }
 
+        .cabecera-consola-reset {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .cabecera-consola-reset h3 {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .btn-reset-cero {
+            background: rgba(231, 76, 60, 0.14);
+            color: #ff7675;
+            border: 1px solid rgba(231, 76, 60, 0.65);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-reset-cero:hover {
+            background: #e74c3c;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.35);
+        }
+
         /* SIMULADOR GRÁFICO DIAGRAMA DE TIEMPO REAL - UNIDAD 1 */
         .panel-diagrama-u1 {
             border: 1px solid var(--green-money);
@@ -329,30 +367,6 @@
             border-bottom: none;
             padding-bottom: 0;
             margin-bottom: 0;
-        }
-
-        .acciones-diagrama-u1 {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .btn-conectar-ejercicios {
-            background: linear-gradient(135deg, rgba(214, 175, 55, 0.2), rgba(46, 204, 113, 0.2));
-            border: 1px solid var(--gold-primary);
-            color: var(--gold-light);
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .btn-conectar-ejercicios:hover {
-            background: var(--gold-primary);
-            color: #040907;
-            transform: translateY(-2px);
         }
 
         .lienzo-diagrama-tiempo {
@@ -410,6 +424,106 @@
             font-family: 'Courier New', Courier, monospace;
             font-weight: 700;
             font-size: 13px;
+        }
+
+        /* DIAGRAMA DE PORCENTAJE CONECTADO - UNIDAD 2 */
+        .panel-porcentaje-u2 {
+            border: 1px solid var(--gold-primary);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 18px rgba(214, 175, 55, 0.14);
+            transition: box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .panel-porcentaje-u2.resaltado {
+            border-color: var(--green-money);
+            box-shadow: 0 0 30px rgba(46, 204, 113, 0.4);
+        }
+
+        .grid-diagrama-porcentaje {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 22px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-diagrama-porcentaje { grid-template-columns: 1fr; }
+        }
+
+        .barra-porcentaje-bloque {
+            margin-bottom: 16px;
+        }
+
+        .barra-porcentaje-cabecera {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .barra-porcentaje-pista {
+            width: 100%;
+            height: 18px;
+            background: #020604;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .barra-porcentaje-relleno {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .caja-anillo-porcentaje {
+            background: #020604;
+            border: 1px solid var(--border-green);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .anillo-porcentaje-visual {
+            width: 148px;
+            height: 148px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            position: relative;
+            transition: background 0.35s ease;
+        }
+
+        .anillo-porcentaje-centro {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: #06110c;
+            border: 1px solid var(--border-gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .anillo-porcentaje-cifra {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+        }
+
+        .anillo-porcentaje-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
         }
 
         /* SELECTOR INTERNO DE SUBTEMAS UNIDAD 2 */
@@ -979,7 +1093,7 @@
             font-size: 13px;
         }
 
-        /* FÓRMULAS CON DISEÑO DE DOS COLUMNAS + SIMULADORES DE 27 CONCEPTOS */
+        /* FÓRMULAS CON DISEÑO DE DOS COLUMNAS + SIMULADORES */
         .formulas-grid-scroll {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1088,10 +1202,20 @@
             color: var(--text-main);
             font-size: 14px;
             line-height: 1.6;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
-        /* SIMULADOR BÁSICO DINÁMICO DE CADA UNA DE LAS 27 FÓRMULAS */
+        .nota-teoria-complementaria {
+            background: rgba(46, 204, 113, 0.06);
+            border-left: 3px solid var(--green-money);
+            padding: 11px 14px;
+            border-radius: 6px;
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        /* SIMULADOR BÁSICO DINÁMICO DE CADA FÓRMULA (U1 Y U2) */
         .caja-simulador-formula-u1 {
             margin-top: 22px;
             background: linear-gradient(145deg, rgba(6, 17, 12, 0.96), rgba(12, 31, 22, 0.92));
@@ -1123,6 +1247,13 @@
             font-size: 16px;
             font-weight: 800;
             margin: 0;
+        }
+
+        .acciones-cabecera-sim {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .badge-ecuacion-sim {
@@ -1434,7 +1565,10 @@
         <div id="bloque-simulador-u1">
             <div class="workspace-grid">
                 <div class="panel-modulo">
-                    <h3>Consola de Variables Dinámicas</h3>
+                    <div class="cabecera-consola-reset">
+                        <h3>Consola de Variables Dinámicas</h3>
+                        <button class="btn-reset-cero" onclick="resetearSimuladorU1()">↺ Reset a 0</button>
+                    </div>
                     <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">
                         Modifica los parámetros numéricos para simular operaciones financieras de interés simple e inversiones en tiempo real.
                     </p>
@@ -1517,11 +1651,6 @@
                             Visualización dinámica de flujos financieros sincronizada con la Consola de Variables y Ejercicios Prácticos.
                         </p>
                     </div>
-                    <div class="acciones-diagrama-u1">
-                        <button class="btn-conectar-ejercicios" onclick="conectarConEjerciciosU1()">
-                            🔗 Conectar con Ejercicios Prácticos ↓
-                        </button>
-                    </div>
                 </div>
 
                 <div class="lienzo-diagrama-tiempo">
@@ -1587,7 +1716,10 @@
         <div id="bloque-simulador-u2" class="oculto">
             <div class="workspace-grid">
                 <div class="panel-modulo">
-                    <h3>Consola de Variables • Anualidades y Gradientes</h3>
+                    <div class="cabecera-consola-reset">
+                        <h3>Consola de Variables • Anualidades y Gradientes</h3>
+                        <button class="btn-reset-cero" onclick="resetearSimuladorU2ACero()">↺ Reset a 0</button>
+                    </div>
                     <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 14px;">
                         Selecciona el tipo de anualidad o gradiente para calcular factores y resultados paso a paso:
                     </p>
@@ -1744,10 +1876,68 @@
                 </div>
             </div>
 
-            <div class="panel-modulo">
-                <h3>Ejercicios Prácticos de Diapositivas (Anualidades y Contingencias)</h3>
+            <!-- DIAGRAMA DE PORCENTAJE CONECTADO AL SIMULADOR UNIDAD 2 Y EJEMPLOS -->
+            <div class="panel-modulo panel-porcentaje-u2" id="panel-diagrama-porcentaje-u2">
+                <div class="cabecera-diagrama-u1">
+                    <div>
+                        <h3>Diagrama de Porcentaje Financiero (Conectado al Simulador)</h3>
+                        <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;" id="subtitulo-diagrama-porcentaje-u2">
+                            Composición porcentual dinámica calculada según los valores actuales del simulador.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid-diagrama-porcentaje">
+                    <div>
+                        <div class="barra-porcentaje-bloque">
+                            <div class="barra-porcentaje-cabecera">
+                                <span id="pct-lbl-1" style="color: var(--gold-light);">Proporción Principal / Capital Presente</span>
+                                <span id="pct-val-1" style="color: var(--gold-primary); font-family: monospace;">95.78%</span>
+                            </div>
+                            <div class="barra-porcentaje-pista">
+                                <div class="barra-porcentaje-relleno" id="pct-bar-1" style="background: linear-gradient(90deg, #a68420, #d4af37); width: 95.78%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="barra-porcentaje-bloque">
+                            <div class="barra-porcentaje-cabecera">
+                                <span id="pct-lbl-2" style="color: var(--green-money);">Proporción Intereses / Ajuste</span>
+                                <span id="pct-val-2" style="color: var(--green-money); font-family: monospace;">4.22%</span>
+                            </div>
+                            <div class="barra-porcentaje-pista">
+                                <div class="barra-porcentaje-relleno" id="pct-bar-2" style="background: linear-gradient(90deg, #1e8449, #2ecc71); width: 4.22%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="barra-porcentaje-bloque" style="margin-bottom: 0;">
+                            <div class="barra-porcentaje-cabecera">
+                                <span id="pct-lbl-3" style="color: var(--text-muted);">Tasa Periódica Aplicada (i / p)</span>
+                                <span id="pct-val-3" style="color: var(--gold-light); font-family: monospace;">1.09%</span>
+                            </div>
+                            <div class="barra-porcentaje-pista">
+                                <div class="barra-porcentaje-relleno" id="pct-bar-3" style="background: linear-gradient(90deg, #2980b9, #3498db); width: 1.09%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="caja-anillo-porcentaje">
+                        <div class="anillo-porcentaje-visual" id="anillo-porcentaje-u2" style="background: conic-gradient(#d4af37 0% 95.78%, #2ecc71 95.78% 100%);">
+                            <div class="anillo-porcentaje-centro">
+                                <span class="anillo-porcentaje-cifra" id="anillo-cifra-u2">95.8%</span>
+                                <span class="anillo-porcentaje-sub" id="anillo-sub-u2">Peso Principal</span>
+                            </div>
+                        </div>
+                        <p id="resumen-porcentaje-u2" style="font-size: 12px; color: var(--text-muted); font-family: monospace; line-height: 1.45;">
+                            Principal: 95.78% | Intereses: 4.22%
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-modulo" id="seccion-ejemplos-u2">
+                <h3>Ejemplos de Anualidades y Contingencias</h3>
                 <p style="color: var(--text-muted); font-size: 13px;">
-                    Carga de manera instantánea los datos de los ejercicios resueltos para comprobar los resultados analíticos:
+                    Carga de manera instantánea los datos de los ejemplos resueltos para comprobar los resultados analíticos y actualizar el diagrama de porcentaje:
                 </p>
 
                 <div class="contenedor-ejercicios-grid">
@@ -1962,7 +2152,7 @@
             </div>
         </header>
 
-        <!-- FÓRMULAS EXCLUSIVAS UNIDAD 1 (27 IMÁGENES CONECTADAS A GITHUB + 27 SIMULADORES BÁSICOS) -->
+        <!-- FÓRMULAS EXCLUSIVAS UNIDAD 1 (27 IMÁGENES CONECTADAS A GITHUB + TEORÍA COMPLETA + 27 SIMULADORES BÁSICOS) -->
         <div id="bloque-formulas-u1" class="panel-modulo">
             <h3>Seleccione una Fórmula para ver la Imagen, su Concepto y su Simulador Básico (27 Opciones)</h3>
             <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px;">
@@ -1973,7 +2163,7 @@
 
             <div class="contenedor-detalle-formula-duo">
                 <div class="caja-imagen-formula-lado" id="contenedor-visual-u1">
-                    <img src="https://raw.githubusercontent.com/hellsing14cruet-commits/formulaimagenes/main/pagina%2061.PNG" alt="Página 61" class="imagen-formula-desplegada" onclick="enfocarSimuladorFormulaU1()">
+                    <img src="https://raw.githubusercontent.com/hellsing14cruet-commits/formulaimagenes/main/pagina%2061.PNG" alt="Página 61" class="imagen-formula-desplegada" onclick="abrirLightbox(this.src)">
                 </div>
 
                 <div class="caja-concepto-lado">
@@ -1981,9 +2171,9 @@
                     <p id="concepto-formula-u1">
                         Fundamentos de progresiones y variaciones matemáticas aplicadas a la valoración financiera en el tiempo.
                     </p>
-                    <button class="btn-accion-secundario" onclick="enfocarSimuladorFormulaU1()" style="width: 100%; margin-top: 6px;">
-                        🧮 Usar Simulador Básico Abajo ↓
-                    </button>
+                    <div class="nota-teoria-complementaria" id="teoria-extra-formula-u1">
+                        En finanzas, las series aritméticas modelan cambios constantes por periodo (como cuotas fijas de variación lineal), sirviendo de base para comprender la evolución del dinero antes de pasar a capitalizaciones o descuentos.
+                    </div>
                 </div>
             </div>
 
@@ -1991,7 +2181,10 @@
             <div class="caja-simulador-formula-u1" id="contenedor-simulador-formula-u1">
                 <div class="cabecera-sim-formula-u1">
                     <h4 id="titulo-sim-formula-u1">Simulador Básico #1: Progresiones Aritméticas</h4>
-                    <span class="badge-ecuacion-sim" id="ecuacion-sim-formula-u1">u_n = a + (n - 1) · d</span>
+                    <div class="acciones-cabecera-sim">
+                        <span class="badge-ecuacion-sim" id="ecuacion-sim-formula-u1">u_n = a + (n - 1) · d</span>
+                        <button class="btn-reset-cero" onclick="resetearSimuladorFormulaU1()">↺ Reset a 0</button>
+                    </div>
                 </div>
 
                 <div class="grid-inputs-sim-formula" id="inputs-sim-formula-u1"></div>
@@ -2007,42 +2200,42 @@
             </div>
         </div>
 
-        <!-- FÓRMULAS EXCLUSIVAS UNIDAD 2 -->
+        <!-- FÓRMULAS EXCLUSIVAS UNIDAD 2 (6 FÓRMULAS CON SU PROPIO SIMULADOR BÁSICO Y BOTÓN RESET EN CADA UNA) -->
         <div id="bloque-formulas-u2" class="panel-modulo oculto">
-            <h3>Seleccione una Fórmula de Anualidades o Gradientes</h3>
+            <h3>Fórmulas de Anualidades o Gradientes y sus Simuladores Básicos (6 Fórmulas)</h3>
             <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px;">
-                Haz clic sobre cualquier ecuación para visualizar su estructura matemática, concepto y probarla directamente en el simulador:
+                Haz clic sobre cualquiera de las 6 fórmulas para ver su ecuación, concepto y utilizar su simulador básico independiente:
             </p>
 
-            <div class="formulas-grid-scroll">
-                <div class="tarjeta-formula-item" onclick="cargarFormulaEcuacion('C = R × [1 - (1 + i/p)^(-np)] / (i/p)', 'Valor Presente - Anualidad Ordinaria / Vencida', 'Calcula el capital inicial o valor actual (C) de una serie de pagos periódicos iguales (R) realizados al final de cada periodo.', 'anualidad-ordinaria')">
-                    <h5>Valor Presente Anualidad Ordinaria (C)</h5>
+            <div class="formulas-grid-scroll" id="grid-formulas-u2">
+                <div class="tarjeta-formula-item activa" id="tarjeta-formula-u2-0" onclick="seleccionarFormulaU2(0)">
+                    <h5>1. Valor Presente Anualidad Ordinaria (C)</h5>
                     <span>Rentas Vencidas • Teorema 5.2</span>
                 </div>
 
-                <div class="tarjeta-formula-item" onclick="cargarFormulaEcuacion('C = R(1 + i/p) × [1 - (1 + i/p)^(-np)] / (i/p)', 'Valor Presente - Anualidad Anticipada', 'Determina el valor actual cuando cada renta periódica (R) se paga o deposita al inicio de cada periodo de capitalización.', 'anualidad-anticipada')">
-                    <h5>Valor Presente Anualidad Anticipada (C)</h5>
-                    <span>Rentas Anticipadas</span>
+                <div class="tarjeta-formula-item" id="tarjeta-formula-u2-1" onclick="seleccionarFormulaU2(1)">
+                    <h5>2. Valor Presente Anualidad Anticipada (C)</h5>
+                    <span>Rentas Anticipadas al Inicio</span>
                 </div>
 
-                <div class="tarjeta-formula-item" onclick="cargarFormulaEcuacion('M = R(1 + i/p) × [(1 + i/p)^(np) - 1] / (i/p)', 'Monto Acumulado - Anualidad Anticipada', 'Calcula el capital futuro acumulado al final de np periodos cuando se realizan depósitos periódicos al inicio de cada mes.', 'anualidad-anticipada')">
-                    <h5>Monto Acumulado Anticipado (M)</h5>
-                    <span>Teorema 5.1 • Ahorros</span>
+                <div class="tarjeta-formula-item" id="tarjeta-formula-u2-2" onclick="seleccionarFormulaU2(2)">
+                    <h5>3. Monto Acumulado Anticipado (M)</h5>
+                    <span>Teorema 5.1 • Ahorros Anticipados</span>
                 </div>
 
-                <div class="tarjeta-formula-item" onclick="cargarFormulaEcuacion('VA_actuarial = R × [1 - (1 + i/p)^(-np)] / (i/p) × Px', 'Anualidad Eventual / Contingente (Actuarial)', 'Valora rentas periódicas donde la fecha de inicio o término es incierta, apoyándose en probabilidades de supervivencia (Px) y tablas demográficas.', 'anualidad-eventual')">
-                    <h5>Anualidad Eventual / Actuarial</h5>
-                    <span>Tratamiento Actuarial</span>
+                <div class="tarjeta-formula-item" id="tarjeta-formula-u2-3" onclick="seleccionarFormulaU2(3)">
+                    <h5>4. Anualidad Eventual / Actuarial (VA)</h5>
+                    <span>Contingencia y Probabilidad Px</span>
                 </div>
 
-                <div class="tarjeta-formula-item" onclick="cargarFormulaEcuacion('VP_dif = R × a_(n|i_p) × (1 + i_p)^(-k)  |  VP_inf = R / i_p', 'Anualidades Diferidas y Perpetuidades', 'Evalúa series con periodo de gracia inicial (k) o pagos periódicos a perpetuidad.', 'diferida-perpetua')">
-                    <h5>Diferidas y Perpetuidades</h5>
-                    <span>Gracia (k) / Horizonte Infinito</span>
+                <div class="tarjeta-formula-item" id="tarjeta-formula-u2-4" onclick="seleccionarFormulaU2(4)">
+                    <h5>5. Diferidas (k) y Perpetuidades (∞)</h5>
+                    <span>Gracia Inicial y Horizonte Infinito</span>
                 </div>
 
-                <div class="tarjeta-formula-item" onclick="cargarFormulaEcuacion('VP_G = R·a_(n|i) ± (G / i)·[a_(n|i) - n(1 + i)^(-n)]', 'Gradientes Aritméticos y Geométricos', 'Evalúa series de pagos que aumentan o disminuyen de forma lineal ($G) o porcentual (%g) cada periodo.', 'gradiente')">
-                    <h5>Gradientes Aritméticos y Geométricos</h5>
-                    <span>Crecientes y Decrecientes</span>
+                <div class="tarjeta-formula-item" id="tarjeta-formula-u2-5" onclick="seleccionarFormulaU2(5)">
+                    <h5>6. Gradientes Aritméticos y Geométricos</h5>
+                    <span>Variación Escalonada Lineal o %</span>
                 </div>
             </div>
 
@@ -2051,19 +2244,41 @@
                     <div class="formula-matematica-grande" id="visor-ecuacion-u2">
                         C = R × [1 - (1 + i/p)^(-np)] / (i/p)
                     </div>
-                    <span style="color: var(--text-muted); font-size: 11px; margin-top: 10px;">
+                    <span style="color: var(--text-muted); font-size: 11px; margin-top: 10px;" id="nota-notacion-u2">
                         Notación estándar (R: Renta, i: Tasa anual, p: Frecuencia, np: Pagos)
                     </span>
                 </div>
 
                 <div class="caja-concepto-lado">
-                    <h4 id="titulo-formula-u2">Valor Presente - Anualidad Ordinaria / Vencida</h4>
+                    <h4 id="titulo-formula-u2">1. Valor Presente - Anualidad Ordinaria / Vencida</h4>
                     <p id="concepto-formula-u2">
                         Calcula el capital inicial o valor actual (C) de una serie de pagos periódicos iguales (R) realizados al final de cada periodo.
                     </p>
-                    <button class="btn-accion-primario" onclick="probarFormulaEnSimulador()" style="width: 100%;">
-                        ⚡ Probar esta fórmula en el Simulador
-                    </button>
+                    <div class="nota-teoria-complementaria" id="teoria-extra-formula-u2">
+                        Es el modelo base en créditos comerciales y de consumo donde la cuota se paga al cierre de cada mes, trimestre o año.
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULADOR BÁSICO INDEPENDIENTE PARA CADA UNA DE LAS 6 FÓRMULAS DE UNIDAD 2 -->
+            <div class="caja-simulador-formula-u1" id="contenedor-simulador-formula-u2">
+                <div class="cabecera-sim-formula-u1">
+                    <h4 id="titulo-sim-formula-u2">Simulador Básico U2 #1: Valor Presente Anualidad Ordinaria</h4>
+                    <div class="acciones-cabecera-sim">
+                        <span class="badge-ecuacion-sim" id="ecuacion-sim-formula-u2">C = R · [1 - (1 + i_p)^(-n)] / i_p</span>
+                        <button class="btn-reset-cero" onclick="resetearSimuladorFormulaU2()">↺ Reset a 0</button>
+                    </div>
+                </div>
+
+                <div class="grid-inputs-sim-formula" id="inputs-sim-formula-u2"></div>
+
+                <div class="barra-resultado-sim-formula">
+                    <div class="detalle-operacion-sim" id="detalle-sim-formula-u2">
+                        Cálculo paso a paso en tiempo real
+                    </div>
+                    <div class="valor-resultado-sim-formula" id="resultado-sim-formula-u2">
+                        Resultado: $0.00
+                    </div>
                 </div>
             </div>
         </div>
@@ -2159,13 +2374,14 @@
         const BASE_URL_FORMULAS_U1 = 'https://raw.githubusercontent.com/hellsing14cruet-commits/formulaimagenes/main/';
         const BASE_URL_TEORIA_U1 = 'https://raw.githubusercontent.com/hellsing14cruet-commits/Intrumetos-web/main/';
 
-        // CATÁLOGO COMPLETO DE LAS 27 IMÁGENES DE FÓRMULAS CON SUS 27 SIMULADORES BÁSICOS
+        // CATÁLOGO COMPLETO DE LAS 27 FÓRMULAS UNIDAD 1 CON TEORÍA COMPLEMENTARIA Y 27 SIMULADORES BÁSICOS
         const CATALOGO_FORMULAS_U1 = [
             {
                 archivo: 'pagina 61.PNG',
                 titulo: 'Progresiones Aritméticas',
                 sub: 'Página 61',
                 desc: 'Sucesión numérica donde cada término se obtiene sumando una diferencia constante (d) al término anterior.',
+                teoriaExtra: 'En ingeniería económica permite proyectar flujos o valores escalonados de cambio constante por etapa antes de aplicar capitalizaciones compuestas.',
                 ecuacion: 'u_n = a + (n - 1) · d',
                 campos: [
                     { id: 'a', label: 'Primer Término (a)', val: 10 },
@@ -2185,6 +2401,7 @@
                 titulo: 'Suma de Términos (Progresión Aritmética)',
                 sub: 'Página 63',
                 desc: 'Cálculo de la sumatoria total de los n primeros términos de una progresión aritmética.',
+                teoriaExtra: 'Útil para hallar el acumulado bruto de n periodos cuando los aportes o ingresos crecen en una cantidad fija (d) cada intervalo.',
                 ecuacion: 'S_n = (n / 2) · [2a + (n - 1) · d]',
                 campos: [
                     { id: 'a', label: 'Primer Término (a)', val: 100 },
@@ -2204,6 +2421,7 @@
                 titulo: 'Progresiones Geométricas',
                 sub: 'Página 69',
                 desc: 'Sucesión donde cada término posterior se obtiene multiplicando el anterior por una razón constante (r).',
+                teoriaExtra: 'Representa el crecimiento multiplicativo o exponencial, base conceptual de la capitalización compuesta y las tasas de variación porcentual.',
                 ecuacion: 'u_n = a · r^(n - 1)',
                 campos: [
                     { id: 'a', label: 'Primer Término (a)', val: 5 },
@@ -2223,6 +2441,7 @@
                 titulo: 'Suma de Progresión Geométrica',
                 sub: 'Página 71',
                 desc: 'Expresión analítica para sumar los n términos de una serie geométrica finita.',
+                teoriaExtra: 'Constituye el fundamento algebraico de las fórmulas de monto y valor presente en anualidades y series con crecimiento porcentual.',
                 ecuacion: 'S_n = a · (r^n - 1) / (r - 1)',
                 campos: [
                     { id: 'a', label: 'Primer Término (a)', val: 10 },
@@ -2242,6 +2461,7 @@
                 titulo: 'Interés Simple Ordinario',
                 sub: 'Página 95',
                 desc: 'Fórmula fundamental I = C · i · t para el cálculo del rendimiento lineal sobre el capital inicial.',
+                teoriaExtra: 'El interés se calcula únicamente sobre el principal (C) sin reinvertirse; el tiempo (t) debe expresarse en la misma unidad temporal que la tasa (i).',
                 ecuacion: 'I = C · i · (t / 12)',
                 campos: [
                     { id: 'c', label: 'Capital Principal ($ C)', val: 1000 },
@@ -2261,6 +2481,7 @@
                 titulo: 'Capital, Tasa y Tiempo en Interés Simple',
                 sub: 'Página 96',
                 desc: 'Despejes algebraicos para hallar el capital inicial (C), tasa de interés (i) o plazo (t).',
+                teoriaExtra: 'Permite determinar qué capital se necesita invertir o a qué plazo/tasa operar para alcanzar un interés específico bajo régimen simple.',
                 ecuacion: 'C = I / [i · (t / 12)]',
                 campos: [
                     { id: 'I', label: 'Interés Generado ($ I)', val: 180 },
@@ -2281,6 +2502,7 @@
                 titulo: 'Monto Futuro a Interés Simple',
                 sub: 'Página 111',
                 desc: 'Suma del capital inicial más los intereses devengados: M = C(1 + i · t).',
+                teoriaExtra: 'El factor (1 + i · t) traslada un capital presente hacia una fecha futura sumando el rendimiento simple acumulado durante el horizonte.',
                 ecuacion: 'M = C · [1 + i · (t / 12)]',
                 campos: [
                     { id: 'c', label: 'Capital Principal ($ C)', val: 2400 },
@@ -2300,6 +2522,7 @@
                 titulo: 'Valor Presente a Interés Simple',
                 sub: 'Página 131',
                 desc: 'Actualización o descuento racional de un monto futuro hacia el momento presente: C = M / (1 + i · t).',
+                teoriaExtra: 'Encuentra el valor actual equivalente de un pago futuro descontando el interés simple a la tasa acordada para el plazo anticipado.',
                 ecuacion: 'C = M / [1 + i · (t / 12)]',
                 campos: [
                     { id: 'm', label: 'Monto Futuro ($ M)', val: 1500 },
@@ -2319,6 +2542,7 @@
                 titulo: 'Descuento Comercial Bancario',
                 sub: 'Página 133',
                 desc: 'Rebaja aplicada sobre el valor nominal de un documento antes de su vencimiento: D = M · d · t.',
+                teoriaExtra: 'A diferencia del interés simple, la tasa de descuento bancaria (d) se aplica sobre el valor al vencimiento (M), encareciendo el costo efectivo del crédito.',
                 ecuacion: 'D = M · d · (t / 360)',
                 campos: [
                     { id: 'm', label: 'Valor Nominal ($ M)', val: 5000 },
@@ -2338,6 +2562,7 @@
                 titulo: 'Valor Comercial o Efectivo',
                 sub: 'Página 134',
                 desc: 'Valor líquido recibido tras deducir el descuento bancario: P = M(1 - d · t).',
+                teoriaExtra: 'Es el importe neto que percibe quien negocia un pagaré o letra de cambio anticipadamente en una entidad financiera.',
                 ecuacion: 'P = M · [1 - d · (t / 360)]',
                 campos: [
                     { id: 'm', label: 'Valor Nominal ($ M)', val: 5000 },
@@ -2357,6 +2582,7 @@
                 titulo: 'Ecuaciones de Valor Equivalente',
                 sub: 'Página 151',
                 desc: 'Igualación de conjuntos de obligaciones financieras en una fecha focal común.',
+                teoriaExtra: 'Permite refinanciar o consolidar deudas trasladando todos los flujos a una misma fecha focal mediante factores de capitalización y descuento.',
                 ecuacion: 'X = D1(1 + i·t1) + D2 / (1 + i·t2)',
                 campos: [
                     { id: 'd1', label: 'Deuda Pasada ($ D1, 3 meses antes)', val: 1000 },
@@ -2377,6 +2603,7 @@
                 titulo: 'Interés Compuesto (Monto Futuro)',
                 sub: 'Página 168',
                 desc: 'Capitalización periódica de intereses donde los intereses generan nuevos intereses: M = C(1 + i/p)^(np).',
+                teoriaExtra: 'Es el estándar en operaciones de mediano y largo plazo: cada periodo liquida intereses que pasan a formar parte del nuevo capital base.',
                 ecuacion: 'M = C · (1 + i / 12)^n',
                 campos: [
                     { id: 'c', label: 'Capital Inicial ($ C)', val: 3000 },
@@ -2396,6 +2623,7 @@
                 titulo: 'Tasa Efectiva y Nominal Equivalente',
                 sub: 'Página 178',
                 desc: 'Conversión entre tasas nominales capitalizables y tasas efectivas anuales equivalentes.',
+                teoriaExtra: 'La tasa efectiva anual refleja el rendimiento real tras considerar la frecuencia de capitalización; a mayor frecuencia, mayor rendimiento efectivo.',
                 ecuacion: 'e = (1 + j / m)^m - 1',
                 campos: [
                     { id: 'j', label: 'Tasa Nominal Anual (% j)', val: 12 },
@@ -2414,6 +2642,7 @@
                 titulo: 'Valor Presente a Interés Compuesto',
                 sub: 'Página 230',
                 desc: 'Descuento compuesto de un capital futuro hacia el presente: C = M(1 + i/p)^(-np).',
+                teoriaExtra: 'Trae al presente un monto futuro aplicando descuento compuesto; es esencial para evaluar inversiones y obligaciones a plazo.',
                 ecuacion: 'C = M · (1 + i / 12)^(-n)',
                 campos: [
                     { id: 'm', label: 'Monto Futuro ($ M)', val: 5000 },
@@ -2433,6 +2662,7 @@
                 titulo: 'Cálculo del Tiempo (n) en Interés Compuesto',
                 sub: 'Página 240',
                 desc: 'Aplicación de logaritmos para determinar el número de periodos de capitalización.',
+                teoriaExtra: 'Permite estimar en cuántos periodos un capital inicial alcanzará un monto meta dada una tasa periódica de interés compuesto.',
                 ecuacion: 'n = ln(M / C) / ln(1 + i / 12)',
                 campos: [
                     { id: 'c', label: 'Capital Inicial ($ C)', val: 2000 },
@@ -2453,6 +2683,7 @@
                 titulo: 'Cálculo de la Tasa (i) en Interés Compuesto',
                 sub: 'Página 249',
                 desc: 'Determinación de la tasa periódica de rendimiento o costo financiero.',
+                teoriaExtra: 'Permite identificar la rentabilidad implícita de una inversión o el costo financiero real de una operación de capitalización.',
                 ecuacion: 'i_p = (M / C)^(1 / n) - 1',
                 campos: [
                     { id: 'c', label: 'Capital Inicial ($ C)', val: 1000 },
@@ -2472,6 +2703,7 @@
                 titulo: 'Anualidades Ordinarias (Monto)',
                 sub: 'Página 314',
                 desc: 'Acumulación futura de una serie uniforme de pagos realizados al final de cada periodo.',
+                teoriaExtra: 'Cada cuota vencida acumula intereses desde el momento en que se realiza hasta el final del plazo total de la serie.',
                 ecuacion: 'M = R · [(1 + i_p)^n - 1] / i_p',
                 campos: [
                     { id: 'r', label: 'Renta Periódica ($ R)', val: 500 },
@@ -2492,6 +2724,7 @@
                 titulo: 'Anualidades Ordinarias (Valor Presente)',
                 sub: 'Página 317',
                 desc: 'Valor actual de una serie de rentas periódicas vencidas.',
+                teoriaExtra: 'Determina el monto financiado o valor presente equivalente a una serie de cuotas iguales pagadas al final de cada periodo.',
                 ecuacion: 'C = R · [1 - (1 + i_p)^(-n)] / i_p',
                 campos: [
                     { id: 'r', label: 'Renta Periódica ($ R)', val: 800 },
@@ -2512,6 +2745,7 @@
                 titulo: 'Cálculo de la Renta (R) en Anualidades',
                 sub: 'Página 323',
                 desc: 'Determinación de la cuota periódica uniforme conocida la deuda o el monto objetivo.',
+                teoriaExtra: 'Es la base del cálculo de cuotas mensuales en préstamos amortizables o de aportes periódicos para alcanzar una meta.',
                 ecuacion: 'R = C · i_p / [1 - (1 + i_p)^(-n)]',
                 campos: [
                     { id: 'c', label: 'Valor de la Deuda ($ C)', val: 10000 },
@@ -2533,6 +2767,7 @@
                 titulo: 'Número de Pagos en Anualidades',
                 sub: 'Página 328',
                 desc: 'Cálculo logarítmico del plazo o cantidad de cuotas periódicas.',
+                teoriaExtra: 'Permite saber cuántas cuotas se requieren para cancelar un préstamo o acumular un fondo dado un pago fijo por periodo.',
                 ecuacion: 'n = -ln(1 - C·i_p / R) / ln(1 + i_p)',
                 campos: [
                     { id: 'c', label: 'Deuda Inicial ($ C)', val: 6000 },
@@ -2554,6 +2789,7 @@
                 titulo: 'Anualidades Anticipadas (Monto)',
                 sub: 'Página 371',
                 desc: 'Monto acumulado cuando los pagos se realizan al inicio de cada periodo.',
+                teoriaExtra: 'Cada depósito gana un periodo adicional de interés respecto a una anualidad vencida, multiplicando el monto por (1 + i_p).',
                 ecuacion: 'M = R(1 + i_p) · [(1 + i_p)^n - 1] / i_p',
                 campos: [
                     { id: 'r', label: 'Depósito Anticipado ($ R)', val: 1500 },
@@ -2574,6 +2810,7 @@
                 titulo: 'Anualidades Anticipadas (Valor Presente)',
                 sub: 'Página 376',
                 desc: 'Valor presente de una serie de rentas pagadas por adelantado.',
+                teoriaExtra: 'Aplicable en arrendamientos, primas o compras financiadas con pago inicial al comienzo de cada periodo.',
                 ecuacion: 'C = R(1 + i_p) · [1 - (1 + i_p)^(-n)] / i_p',
                 campos: [
                     { id: 'r', label: 'Renta Anticipada ($ R)', val: 600 },
@@ -2594,6 +2831,7 @@
                 titulo: 'Anualidades Diferidas',
                 sub: 'Página 402',
                 desc: 'Valoración de series de pagos que inician después de transcurrido un periodo de gracia.',
+                teoriaExtra: 'El factor de gracia (1 + i_p)^(-k) descuenta el valor presente obtenido al inicio de la serie hasta el momento cero.',
                 ecuacion: 'VP = R · [1 - (1 + i_p)^(-n)] / i_p · (1 + i_p)^(-k)',
                 campos: [
                     { id: 'r', label: 'Renta Periódica ($ R)', val: 1000 },
@@ -2614,6 +2852,7 @@
                 titulo: 'Perpetuidades y Rentas Indefinidas',
                 sub: 'Página 407',
                 desc: 'Valor presente de una serie de pagos periódicos de duración infinita: VP = R / i.',
+                teoriaExtra: 'Cuando el número de periodos tiende a infinito, el capital necesario para sostener una renta perpetua equivale a dividir la renta entre la tasa periódica.',
                 ecuacion: 'VP = R / (i / 12)',
                 campos: [
                     { id: 'r', label: 'Renta Mensual Perpetua ($ R)', val: 500 },
@@ -2633,6 +2872,7 @@
                 titulo: 'Amortización de Deudas',
                 sub: 'Página 422',
                 desc: 'Distribución de cada cuota periódica entre abono a capital e intereses sobre saldos.',
+                teoriaExtra: 'En cada periodo, el interés se calcula sobre el saldo insoluto; a medida que se amortiza capital, los intereses disminuyen y crece el abono al principal.',
                 ecuacion: 'Interés_1 = C · i_p  |  Abono_1 = R - Interés_1',
                 campos: [
                     { id: 'c', label: 'Saldo Deuda ($ C)', val: 8000 },
@@ -2654,6 +2894,7 @@
                 titulo: 'Fondos de Amortización',
                 sub: 'Página 430',
                 desc: 'Acumulación de depósitos periódicos destinados a liquidar una obligación futura.',
+                teoriaExtra: 'Se emplea cuando se desea reunir un capital en una fecha futura mediante depósitos periódicos que ganan interés compuesto.',
                 ecuacion: 'R = M · i_p / [(1 + i_p)^n - 1]',
                 campos: [
                     { id: 'm', label: 'Deuda Futura a Cubrir ($ M)', val: 15000 },
@@ -2675,6 +2916,7 @@
                 titulo: 'Depreciación y Valor en Libros',
                 sub: 'Página 441',
                 desc: 'Pérdida sistemática del valor de activos fijos a lo largo de su vida útil (Línea Recta).',
+                teoriaExtra: 'Distribuye equitativamente el costo depreciable (Costo menos Salvamento) a lo largo de los años de vida útil del activo en la contabilidad y evaluación.',
                 ecuacion: 'D = (C - S) / n',
                 campos: [
                     { id: 'c', label: 'Costo Original Activo ($ C)', val: 20000 },
@@ -2691,17 +2933,168 @@
             }
         ];
 
+        // 6 FÓRMULAS DE UNIDAD 2 CON SU PROPIO SIMULADOR BÁSICO INDEPENDIENTE
+        const CATALOGO_FORMULAS_U2 = [
+            {
+                titulo: '1. Valor Presente - Anualidad Ordinaria / Vencida',
+                sub: 'Rentas Vencidas • Teorema 5.2',
+                desc: 'Calcula el capital inicial o valor actual (C) de una serie de pagos periódicos iguales (R) realizados al final de cada periodo.',
+                teoriaExtra: 'Es la ecuación estándar para evaluar préstamos con cuotas uniformes vencidas y determinar el valor presente de ingresos periódicos.',
+                notacion: 'C: Valor Presente | R: Renta Vencida | i_p: Tasa por periodo | n: Pagos',
+                simTitulo: 'Simulador Básico U2 #1: Valor Presente Anualidad Ordinaria',
+                ecuacion: 'C = R · [1 - (1 + i_p)^(-n)] / i_p',
+                campos: [
+                    { id: 'r', label: 'Renta Periódica ($ R)', val: 25000 },
+                    { id: 'i', label: 'Tasa Anual (% i)', val: 13.08 },
+                    { id: 'n', label: 'Número de Pagos (n)', val: 7 },
+                    { id: 'p', label: 'Periodos por Año (p)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const p = v.p > 0 ? v.p : 12;
+                    const ip = (v.i / 100) / p;
+                    const c = ip > 0 ? v.r * (1 - Math.pow(1 + ip, -v.n)) / ip : v.r * v.n;
+                    return {
+                        detalle: `i_p = ${(ip*100).toFixed(4)}% | n = ${v.n} | R = $${v.r.toFixed(2)}`,
+                        resultado: `Valor Presente (C) = $${c.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                titulo: '2. Valor Presente - Anualidad Anticipada',
+                sub: 'Rentas Anticipadas al Inicio',
+                desc: 'Determina el valor actual cuando cada renta periódica (R) se paga o deposita al inicio de cada periodo de capitalización.',
+                teoriaExtra: 'Al pagarse al comienzo de cada periodo, cada flujo se descuenta un periodo menos, multiplicando el factor ordinario por (1 + i_p).',
+                notacion: 'C: Valor Presente Anticipado | R: Renta al inicio | i_p: Tasa por periodo | n: Pagos',
+                simTitulo: 'Simulador Básico U2 #2: Valor Presente Anualidad Anticipada',
+                ecuacion: 'C = R(1 + i_p) · [1 - (1 + i_p)^(-n)] / i_p',
+                campos: [
+                    { id: 'r', label: 'Renta Anticipada ($ R)', val: 1200 },
+                    { id: 'i', label: 'Tasa Anual (% i)', val: 12 },
+                    { id: 'n', label: 'Número de Pagos (n)', val: 12 },
+                    { id: 'p', label: 'Periodos por Año (p)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const p = v.p > 0 ? v.p : 12;
+                    const ip = (v.i / 100) / p;
+                    const c = ip > 0 ? v.r * (1 + ip) * (1 - Math.pow(1 + ip, -v.n)) / ip : v.r * v.n;
+                    return {
+                        detalle: `i_p = ${(ip*100).toFixed(4)}% | Factor ant. = ${(1+ip).toFixed(4)}`,
+                        resultado: `Valor Presente (C) = $${c.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                titulo: '3. Monto Acumulado - Anualidad Anticipada',
+                sub: 'Teorema 5.1 • Ahorros Anticipados',
+                desc: 'Calcula el capital futuro acumulado al final de n periodos cuando se realizan depósitos periódicos al inicio de cada intervalo.',
+                teoriaExtra: 'Ideal para planes de ahorro programado donde los depósitos se realizan al inicio del mes o periodo y capitalizan desde el primer día.',
+                notacion: 'M: Monto Futuro | R: Depósito Anticipado | i_p: Tasa por periodo | n: Depósitos',
+                simTitulo: 'Simulador Básico U2 #3: Monto Acumulado Anticipado',
+                ecuacion: 'M = R(1 + i_p) · [(1 + i_p)^n - 1] / i_p',
+                campos: [
+                    { id: 'r', label: 'Depósito Inicial Periodo ($ R)', val: 1500 },
+                    { id: 'i', label: 'Tasa Anual (% i)', val: 24 },
+                    { id: 'n', label: 'Número de Depósitos (n)', val: 24 },
+                    { id: 'p', label: 'Periodos por Año (p)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const p = v.p > 0 ? v.p : 12;
+                    const ip = (v.i / 100) / p;
+                    const m = ip > 0 ? v.r * (1 + ip) * (Math.pow(1 + ip, v.n) - 1) / ip : v.r * v.n;
+                    return {
+                        detalle: `i_p = ${(ip*100).toFixed(4)}% | n = ${v.n} depósitos`,
+                        resultado: `Monto Futuro (M) = $${m.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                titulo: '4. Anualidad Eventual / Actuarial (VA)',
+                sub: 'Contingencia y Probabilidad Px',
+                desc: 'Valora rentas periódicas donde la fecha de inicio o término es incierta, apoyándose en probabilidades de supervivencia (Px) y tablas demográficas.',
+                teoriaExtra: 'En cálculos actuariales (como pensiones de jubilación o rentas vitalicias), el valor presente cierto se pondera por la probabilidad de ocurrencia.',
+                notacion: 'VA: Valor Actuarial | R: Renta | i_p: Tasa periodo | n: Pagos | Px: Probabilidad (%)',
+                simTitulo: 'Simulador Básico U2 #4: Anualidad Eventual / Actuarial',
+                ecuacion: 'VA = R · [1 - (1 + i_p)^(-n)] / i_p · (Px / 100)',
+                campos: [
+                    { id: 'r', label: 'Renta Mensual ($ R)', val: 650 },
+                    { id: 'i', label: 'Tasa Anual (% i)', val: 8.5 },
+                    { id: 'n', label: 'Horizonte Periodos (n)', val: 180 },
+                    { id: 'px', label: 'Probabilidad Px (%)', val: 88 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const vpCierto = ip > 0 ? v.r * (1 - Math.pow(1 + ip, -v.n)) / ip : v.r * v.n;
+                    const va = vpCierto * (v.px / 100);
+                    return {
+                        detalle: `VP Cierto = $${vpCierto.toFixed(2)} × (${v.px}% / 100)`,
+                        resultado: `Valor Actuarial (VA) = $${va.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                titulo: '5. Diferidas (k) y Perpetuidades (∞)',
+                sub: 'Gracia Inicial y Horizonte Infinito',
+                desc: 'Evalúa series con periodo de gracia inicial (k) antes del primer pago o pagos periódicos indefinidos a perpetuidad.',
+                teoriaExtra: 'En una anualidad diferida, primero se calcula el valor presente al inicio de los pagos y luego se descuenta k periodos; en perpetuidad, VP = R / i_p.',
+                notacion: 'R: Renta | i_p: Tasa periodo | n: Pagos | k: Periodos de Gracia',
+                simTitulo: 'Simulador Básico U2 #5: Anualidad Diferida y Perpetuidad',
+                ecuacion: 'VP_dif = R·a_(n|i_p)·(1+i_p)^(-k) | VP_∞ = R / i_p',
+                campos: [
+                    { id: 'r', label: 'Renta Periódica ($ R)', val: 1000 },
+                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 },
+                    { id: 'n', label: 'Número de Pagos (n)', val: 12 },
+                    { id: 'k', label: 'Periodos de Gracia (k)', val: 4 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const aNi = ip > 0 ? (1 - Math.pow(1 + ip, -v.n)) / ip : v.n;
+                    const vpDif = v.r * aNi * Math.pow(1 + ip, -v.k);
+                    const vpPerp = ip > 0 ? v.r / ip : 0;
+                    return {
+                        detalle: `Perpetuidad (VP_∞) = $${vpPerp.toFixed(2)} | Gracia k = ${v.k}`,
+                        resultado: `VP Diferido = $${vpDif.toFixed(2)}`
+                    };
+                }
+            },
+            {
+                titulo: '6. Gradientes Aritméticos y Geométricos',
+                sub: 'Variación Escalonada Lineal o %',
+                desc: 'Evalúa series de pagos que aumentan o disminuyen de forma lineal ($G) o porcentual (%g) cada periodo.',
+                teoriaExtra: 'Los gradientes permiten modelar cuotas crecientes o decrecientes según la capacidad de pago o el ajuste periódico de los flujos de caja.',
+                notacion: 'R: Primera Cuota | G: Gradiente Lineal ($) | i_p: Tasa periodo | n: Pagos',
+                simTitulo: 'Simulador Básico U2 #6: Gradiente Aritmético',
+                ecuacion: 'VP = R·a_(n|i_p) + (G/i_p)·[a_(n|i_p) - n(1+i_p)^(-n)]',
+                campos: [
+                    { id: 'r', label: 'Cuota Base 1 ($ R)', val: 500 },
+                    { id: 'g', label: 'Gradiente Lineal ($ G)', val: 50 },
+                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 },
+                    { id: 'n', label: 'Número de Periodos (n)', val: 12 }
+                ],
+                calcular: (v) => {
+                    const ip = (v.i / 100) / 12;
+                    const aNi = ip > 0 ? (1 - Math.pow(1 + ip, -v.n)) / ip : v.n;
+                    const potNeg = Math.pow(1 + ip, -v.n);
+                    const fGrad = ip > 0 ? (aNi - v.n * potNeg) / ip : 0;
+                    const vp = v.r * aNi + v.g * fGrad;
+                    return {
+                        detalle: `a_(n|i) = ${aNi.toFixed(4)} | Factor Grad. = ${fGrad.toFixed(4)}`,
+                        resultado: `VP Gradiente = $${vp.toFixed(2)}`
+                    };
+                }
+            }
+        ];
+
         // ESTADO SEPARADO POR UNIDAD
         let unidadActiva = 'u1';
         let regimenU2Actual = 'anualidad-ordinaria';
         let indiceFormulaU1Actual = 0;
+        let indiceFormulaU2Actual = 0;
         let ultimoCalculoU1 = {};
         let ultimoCalculoU2 = {};
         let ultimoCronogramaU2 = [];
 
         let historialOriginalU1 = JSON.parse(localStorage.getItem('uae_historial_u1')) || [];
         let baseRegistroU2 = JSON.parse(localStorage.getItem('uae_base_registro_u2')) || [];
-        let formulaDestinoU2 = 'anualidad-ordinaria';
 
         function inicializarCatalogoFormulasU1() {
             const grid = document.getElementById('grid-formulas-u1');
@@ -2730,12 +3123,12 @@
             const urlImagen = BASE_URL_FORMULAS_U1 + encodeURIComponent(item.archivo);
             const contenedor = document.getElementById('contenedor-visual-u1');
             contenedor.innerHTML = `
-                <img src="${urlImagen}" alt="${item.titulo}" class="imagen-formula-desplegada" onclick="enfocarSimuladorFormulaU1()" title="Haz clic para usar su simulador abajo" onerror="this.outerHTML='<div class=\\'formula-matematica-grande\\' onclick=\\'enfocarSimuladorFormulaU1()\\'>${item.ecuacion}</div>'">
+                <img src="${urlImagen}" alt="${item.titulo}" class="imagen-formula-desplegada" onclick="abrirLightbox(this.src)" title="Haz clic para ampliar" onerror="this.outerHTML='<div class=\\'formula-matematica-grande\\'>${item.ecuacion}</div>'">
             `;
             document.getElementById('titulo-formula-u1').textContent = `${indice + 1}. ${item.titulo} (${item.sub})`;
             document.getElementById('concepto-formula-u1').textContent = item.desc;
+            document.getElementById('teoria-extra-formula-u1').textContent = item.teoriaExtra;
 
-            // Renderizar el simulador básico correspondiente a este concepto
             document.getElementById('titulo-sim-formula-u1').textContent = `Simulador Básico #${indice + 1}: ${item.titulo}`;
             document.getElementById('ecuacion-sim-formula-u1').textContent = item.ecuacion;
 
@@ -2765,14 +3158,70 @@
             document.getElementById('resultado-sim-formula-u1').textContent = salida.resultado;
         }
 
-        function enfocarSimuladorFormulaU1() {
-            const caja = document.getElementById('contenedor-simulador-formula-u1');
-            if (!caja) return;
-            caja.classList.add('destello');
-            caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            const primerInput = caja.querySelector('input');
-            if (primerInput) primerInput.focus();
-            setTimeout(() => caja.classList.remove('destello'), 1400);
+        function resetearSimuladorFormulaU1() {
+            const item = CATALOGO_FORMULAS_U1[indiceFormulaU1Actual];
+            if (!item) return;
+            item.campos.forEach(campo => {
+                const el = document.getElementById(`sim-f-u1-${campo.id}`);
+                if (el) el.value = 0;
+            });
+            ejecutarSimuladorFormulaU1();
+        }
+
+        // SELECCIÓN Y SIMULADOR BÁSICO DE LAS 6 FÓRMULAS DE UNIDAD 2
+        function seleccionarFormulaU2(indice) {
+            const item = CATALOGO_FORMULAS_U2[indice];
+            if (!item) return;
+
+            indiceFormulaU2Actual = indice;
+
+            document.querySelectorAll('#grid-formulas-u2 .tarjeta-formula-item').forEach(el => el.classList.remove('activa'));
+            const tarjeta = document.getElementById(`tarjeta-formula-u2-${indice}`);
+            if (tarjeta) tarjeta.classList.add('activa');
+
+            document.getElementById('visor-ecuacion-u2').textContent = item.ecuacion;
+            document.getElementById('nota-notacion-u2').textContent = item.notacion;
+            document.getElementById('titulo-formula-u2').textContent = item.titulo;
+            document.getElementById('concepto-formula-u2').textContent = item.desc;
+            document.getElementById('teoria-extra-formula-u2').textContent = item.teoriaExtra;
+
+            document.getElementById('titulo-sim-formula-u2').textContent = item.simTitulo;
+            document.getElementById('ecuacion-sim-formula-u2').textContent = item.ecuacion;
+
+            const contInputs = document.getElementById('inputs-sim-formula-u2');
+            contInputs.innerHTML = item.campos.map(campo => `
+                <div class="campo-sim-formula">
+                    <label for="sim-f-u2-${campo.id}">${campo.label}:</label>
+                    <input type="number" id="sim-f-u2-${campo.id}" value="${campo.val}" step="any" oninput="ejecutarSimuladorFormulaU2()">
+                </div>
+            `).join('');
+
+            ejecutarSimuladorFormulaU2();
+        }
+
+        function ejecutarSimuladorFormulaU2() {
+            const item = CATALOGO_FORMULAS_U2[indiceFormulaU2Actual];
+            if (!item) return;
+
+            const valores = {};
+            item.campos.forEach(campo => {
+                const el = document.getElementById(`sim-f-u2-${campo.id}`);
+                valores[campo.id] = el ? (parseFloat(el.value) || 0) : campo.val;
+            });
+
+            const salida = item.calcular(valores);
+            document.getElementById('detalle-sim-formula-u2').textContent = salida.detalle;
+            document.getElementById('resultado-sim-formula-u2').textContent = salida.resultado;
+        }
+
+        function resetearSimuladorFormulaU2() {
+            const item = CATALOGO_FORMULAS_U2[indiceFormulaU2Actual];
+            if (!item) return;
+            item.campos.forEach(campo => {
+                const el = document.getElementById(`sim-f-u2-${campo.id}`);
+                if (el) el.value = 0;
+            });
+            ejecutarSimuladorFormulaU2();
         }
 
         function iniciarUnidad(unidad) {
@@ -2806,7 +3255,7 @@
 
                 document.getElementById('subtitulo-nav-simulador').textContent = 'Unidad 2 • Anualidades y Gradientes';
                 document.getElementById('subtitulo-nav-teoria').textContent = 'Unidad 2 • Anualidades y Base de Registro Excel';
-                document.getElementById('subtitulo-nav-formulas').textContent = 'Unidad 2 • Fórmulas de Anualidades y Gradientes';
+                document.getElementById('subtitulo-nav-formulas').textContent = 'Unidad 2 • 6 Fórmulas de Anualidades y Gradientes';
             }
 
             navegarA('portada-simulador');
@@ -2867,6 +3316,13 @@
             renderizarDiagramaTiempoU1(C, i, n, base, interes, monto);
         }
 
+        function resetearSimuladorU1() {
+            document.getElementById('val-capital').value = 0;
+            document.getElementById('val-tasa').value = 0;
+            document.getElementById('val-plazo').value = 0;
+            ejecutarMotorCalculo();
+        }
+
         function renderizarDiagramaTiempoU1(C, i, n, base, interes, monto) {
             const svg = document.getElementById('svg-diagrama-tiempo-u1');
             const resumen = document.getElementById('resumen-diagrama-u1');
@@ -2911,32 +3367,26 @@
                     </marker>
                 </defs>
 
-                <!-- Encabezado de parámetros dentro del diagrama -->
                 <rect x="20" y="12" width="860" height="32" rx="8" fill="rgba(214, 175, 55, 0.08)" stroke="rgba(214, 175, 55, 0.3)" />
                 <text x="450" y="33" fill="#f3e5ab" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">
                     Tasa Nominal: ${(i * 100).toFixed(2)}% anual  |  Plazo (n): ${n} ${etiquetaUnidad}  |  Interés Simple (I): ${fmtI}
                 </text>
 
-                <!-- Eje horizontal de tiempo -->
                 <line x1="${x0 - 20}" y1="${yAxis}" x2="${xEnd + 20}" y2="${yAxis}" stroke="#d4af37" stroke-width="3" />
 
-                <!-- Nodo t = 0: Capital Principal (Flecha hacia abajo / egreso) -->
                 <circle cx="${x0}" cy="${yAxis}" r="7" fill="#e74c3c" />
                 <line x1="${x0}" y1="${yAxis + 8}" x2="${x0}" y2="${yAxis + 72}" stroke="#e74c3c" stroke-width="3" marker-end="url(#flecha-roja)" />
                 <text x="${x0}" y="${yAxis - 14}" fill="#ffffff" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">t = 0</text>
                 <text x="${x0}" y="${yAxis + 94}" fill="#e74c3c" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">Capital (C)</text>
                 <text x="${x0}" y="${yAxis + 112}" fill="#ffffff" font-size="14" font-weight="bold" font-family="monospace" text-anchor="middle">-${fmtC}</text>
 
-                <!-- Divisiones intermedias de tiempo -->
                 ${nodosHTML}
 
-                <!-- Arco superior de capitalización simple -->
                 <path d="M ${x0} ${yAxis - 34} Q 450 52 ${xEnd} ${yAxis - 86}" fill="none" stroke="rgba(46, 204, 113, 0.45)" stroke-width="2" stroke-dasharray="6,5" />
                 <text x="450" y="72" fill="#2ecc71" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">
                     + Interés Devengado: ${fmtI} (${unidadSingular} 0 → ${n})
                 </text>
 
-                <!-- Nodo t = n: Monto Futuro (Flecha hacia arriba / ingreso) -->
                 <circle cx="${xEnd}" cy="${yAxis}" r="7" fill="#2ecc71" />
                 <line x1="${xEnd}" y1="${yAxis - 8}" x2="${xEnd}" y2="${yAxis - 74}" stroke="#2ecc71" stroke-width="3" marker-end="url(#flecha-verde)" />
                 <text x="${xEnd}" y="${yAxis + 24}" fill="#ffffff" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">t = ${n} ${etiquetaUnidad}</text>
@@ -2946,13 +3396,6 @@
 
             if (resumen) {
                 resumen.textContent = `t = 0: -${fmtC}  ⟶  t = ${n} ${etiquetaUnidad}: +${fmtM} (I = ${fmtI})`;
-            }
-        }
-
-        function conectarConEjerciciosU1() {
-            const seccionEjercicios = document.getElementById('seccion-ejercicios-u1');
-            if (seccionEjercicios) {
-                seccionEjercicios.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         }
 
@@ -3024,7 +3467,7 @@
             renderizarTablaU1();
         }
 
-        // MOTOR Y BASE DE REGISTRO EXCEL UNIDAD 2
+        // MOTOR, DIAGRAMA DE PORCENTAJE Y BASE DE REGISTRO EXCEL UNIDAD 2
         function cambiarRegimenU2(nuevoRegimen) {
             regimenU2Actual = nuevoRegimen;
 
@@ -3052,6 +3495,35 @@
             }
 
             ejecutarMotorU2();
+        }
+
+        function actualizarDiagramaPorcentajeU2(pct1, pct2, pct3, lbl1, lbl2, lbl3, subTexto, resumenTexto) {
+            const p1 = Math.max(0, Math.min(100, pct1 || 0));
+            const p2 = Math.max(0, Math.min(100, pct2 || 0));
+            const p3 = Math.max(0, Math.min(100, pct3 || 0));
+
+            document.getElementById('pct-lbl-1').textContent = lbl1;
+            document.getElementById('pct-lbl-2').textContent = lbl2;
+            document.getElementById('pct-lbl-3').textContent = lbl3;
+
+            document.getElementById('pct-val-1').textContent = p1.toFixed(2) + '%';
+            document.getElementById('pct-val-2').textContent = p2.toFixed(2) + '%';
+            document.getElementById('pct-val-3').textContent = p3.toFixed(2) + '%';
+
+            document.getElementById('pct-bar-1').style.width = p1 + '%';
+            document.getElementById('pct-bar-2').style.width = p2 + '%';
+            document.getElementById('pct-bar-3').style.width = p3 + '%';
+
+            const sumaAnillo = p1 + p2;
+            const corte = sumaAnillo > 0 ? (p1 / sumaAnillo) * 100 : 50;
+            const anillo = document.getElementById('anillo-porcentaje-u2');
+            if (anillo) {
+                anillo.style.background = `conic-gradient(#d4af37 0% ${corte}%, #2ecc71 ${corte}% 100%)`;
+            }
+
+            document.getElementById('anillo-cifra-u2').textContent = p1.toFixed(1) + '%';
+            document.getElementById('subtitulo-diagrama-porcentaje-u2').textContent = subTexto;
+            document.getElementById('resumen-porcentaje-u2').textContent = resumenTexto;
         }
 
         function ejecutarMotorU2() {
@@ -3112,6 +3584,17 @@
                 titBase.textContent = 'Anualidad Ordinaria / Vencida:';
                 txtBase.textContent = 'Los pagos periódicos iguales (R) se efectúan al final de cada periodo. Descuenta cada cuota al inicio del plazo para determinar el valor presente (C).';
 
+                const pctC = totalPagado > 0 ? (C / totalPagado) * 100 : 0;
+                const pctInt = totalPagado > 0 ? (interesesTotales / totalPagado) * 100 : 0;
+                actualizarDiagramaPorcentajeU2(
+                    pctC, pctInt, i_p * 100,
+                    'Valor Presente (C) sobre Total Pagado',
+                    'Intereses Totales sobre Total Pagado',
+                    'Tasa Periódica (i / p)',
+                    'Anualidad Ordinaria: proporción entre capital presente e intereses del crédito.',
+                    `VP: ${pctC.toFixed(2)}% | Intereses: ${pctInt.toFixed(2)}% | i_p: ${(i_p*100).toFixed(2)}%`
+                );
+
                 let saldo = C;
                 for (let k = 1; k <= Math.min(np, 240); k++) {
                     const intK = saldo * i_p;
@@ -3160,6 +3643,17 @@
                 titBase.textContent = 'Anualidad Anticipada:';
                 txtBase.textContent = 'Los depósitos se realizan al inicio de cada mes o periodo, generando rendimiento desde el primer día mediante el factor anticipado (1 + i/p).';
 
+                const pctDep = M > 0 ? (totalDepositado / M) * 100 : 0;
+                const pctGan = M > 0 ? (interesesGanados / M) * 100 : 0;
+                actualizarDiagramaPorcentajeU2(
+                    pctDep, pctGan, i_p * 100,
+                    'Capital Depositado sobre Monto Final (M)',
+                    'Rendimiento Ganado sobre Monto Final (M)',
+                    'Tasa Periódica (i / p)',
+                    'Anualidad Anticipada: peso del ahorro propio frente a los intereses acumulados.',
+                    `Capital: ${pctDep.toFixed(2)}% | Rendimiento: ${pctGan.toFixed(2)}% | i_p: ${(i_p*100).toFixed(2)}%`
+                );
+
                 let saldoAcum = 0;
                 for (let k = 1; k <= Math.min(np, 240); k++) {
                     const base = saldoAcum + R;
@@ -3178,7 +3672,8 @@
                 };
 
             } else if (regimenU2Actual === 'anualidad-eventual') {
-                const px = (parseFloat(document.getElementById('u2-probabilidad').value) || 0) / 100;
+                const pxPct = parseFloat(document.getElementById('u2-probabilidad').value) || 0;
+                const px = pxPct / 100;
                 const sector = document.getElementById('u2-sector-eventual').value;
                 const potenciaNeg = Math.pow(1 + i_p, -np);
                 const factorVP = i_p > 0 ? (1 - potenciaNeg) / i_p : np;
@@ -3208,6 +3703,16 @@
 
                 titBase.textContent = `Aplicación Real: ${sector}`;
                 txtBase.textContent = 'En las anualidades eventuales no se conoce al menos una de las fechas extremas (inicio o término). Se apoyan en probabilidades de supervivencia o tablas demográficas.';
+
+                const pctContingencia = 100 - pxPct;
+                actualizarDiagramaPorcentajeU2(
+                    pxPct, pctContingencia, i_p * 100,
+                    'Probabilidad Actuarial Efectiva (Px)',
+                    'Margen de Contingencia (100% - Px)',
+                    'Tasa Periódica (i / p)',
+                    `Anualidad Eventual (${sector}): ponderación actuarial según probabilidad Px.`,
+                    `Px: ${pxPct.toFixed(2)}% | Contingencia: ${pctContingencia.toFixed(2)}% | i_p: ${(i_p*100).toFixed(2)}%`
+                );
 
                 let saldoAct = vpActuarial;
                 for (let k = 1; k <= Math.min(np, 240); k++) {
@@ -3260,6 +3765,17 @@
                     titBase.textContent = `Anualidad Diferida (${kGracia} periodos de gracia):`;
                     txtBase.textContent = 'El primer pago se realiza tras un periodo de gracia inicial; los flujos se actualizan primero al inicio de la serie y luego al momento 0.';
 
+                    const pctVp = totalPagado > 0 ? (vpDif / totalPagado) * 100 : 0;
+                    const pctDesc = totalPagado > 0 ? (interesesTotales / totalPagado) * 100 : 0;
+                    actualizarDiagramaPorcentajeU2(
+                        pctVp, pctDesc, i_p * 100,
+                        'VP Diferido sobre Total Pagado',
+                        'Descuento / Intereses sobre Total Pagado',
+                        'Tasa Periódica (i / p)',
+                        `Anualidad Diferida (k=${kGracia}): efecto de gracia y descuento en el porcentaje.`,
+                        `VP Dif: ${pctVp.toFixed(2)}% | Intereses: ${pctDesc.toFixed(2)}% | Gracia k: ${kGracia}`
+                    );
+
                     let saldo = vpDif;
                     const totalPeriodos = Math.min(kGracia + np, 240);
                     for (let t = 1; t <= totalPeriodos; t++) {
@@ -3302,6 +3818,16 @@
 
                     titBase.textContent = 'Perpetuidad Financiera:';
                     txtBase.textContent = 'Renta periódica constante proyectada indefinidamente; su valor presente equivale al capital que genera esa renta como interés en cada periodo.';
+
+                    const pctRentaSobreVp = vpPerp > 0 ? (R / vpPerp) * 100 : 0;
+                    actualizarDiagramaPorcentajeU2(
+                        100 - pctRentaSobreVp, pctRentaSobreVp, i_p * 100,
+                        'Capital Base Perpetuo (VP - R)',
+                        'Primera Renta (R) sobre Fondo Perpetuo',
+                        'Tasa Periódica (i / p)',
+                        'Perpetuidad: relación porcentual de una renta frente al fondo perpetuo.',
+                        `Fondo: ${(100 - pctRentaSobreVp).toFixed(2)}% | Renta/VP: ${pctRentaSobreVp.toFixed(2)}%`
+                    );
 
                     for (let t = 1; t <= 24; t++) {
                         ultimoCronogramaU2.push({ periodo: t, flujo: R, interes: vpPerp * i_p, saldo: vpPerp });
@@ -3406,6 +3932,17 @@
                 titBase.textContent = 'Gradientes Periódicos:';
                 txtBase.textContent = 'Modela series de flujos que crecen o decrecen en cada periodo de forma lineal ($G) o porcentual (%g).';
 
+                const pctVpSobreM = montoTotal > 0 ? (vpTotal / montoTotal) * 100 : 0;
+                const pctDifM = Math.max(0, 100 - pctVpSobreM);
+                actualizarDiagramaPorcentajeU2(
+                    pctVpSobreM, pctDifM, i_p * 100,
+                    'Valor Presente (VP) sobre Monto Futuro (M)',
+                    'Capitalización Futura (M - VP) sobre M',
+                    'Tasa Periódica (i / p)',
+                    'Gradiente: relación porcentual entre valor presente y monto acumulado.',
+                    `VP/M: ${pctVpSobreM.toFixed(2)}% | Cap. Futura: ${pctDifM.toFixed(2)}% | i_p: ${(i_p*100).toFixed(2)}%`
+                );
+
                 ultimoCalculoU2 = {
                     regimen: `Gradiente (${tipoG})`,
                     renta: R,
@@ -3427,7 +3964,12 @@
                 document.getElementById('u2-probabilidad').value = prob;
             }
             ejecutarMotorU2();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const panelPct = document.getElementById('panel-diagrama-porcentaje-u2');
+            if (panelPct) {
+                panelPct.classList.add('resaltado');
+                panelPct.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => panelPct.classList.remove('resaltado'), 1400);
+            }
         }
 
         function resetearSimuladorU2ACero() {
@@ -3779,19 +4321,6 @@
             document.getElementById('modal-general').classList.remove('activo');
         }
 
-        // FÓRMULAS UNIDAD 2
-        function cargarFormulaEcuacion(ecuacion, titulo, concepto, regimenSimulador) {
-            document.getElementById('visor-ecuacion-u2').textContent = ecuacion;
-            document.getElementById('titulo-formula-u2').textContent = titulo;
-            document.getElementById('concepto-formula-u2').textContent = concepto;
-            formulaDestinoU2 = regimenSimulador;
-        }
-
-        function probarFormulaEnSimulador() {
-            navegarA('portada-simulador');
-            cambiarRegimenU2(formulaDestinoU2);
-        }
-
         function abrirLightbox(src) {
             document.getElementById('lightbox-img').src = src;
             document.getElementById('lightbox-modal').classList.add('activo');
@@ -3800,6 +4329,7 @@
         // INICIALIZACIÓN
         window.addEventListener('DOMContentLoaded', () => {
             inicializarCatalogoFormulasU1();
+            seleccionarFormulaU2(0);
             ejecutarMotorCalculo();
             ejecutarMotorU2();
             renderizarTablaU1();
