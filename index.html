@@ -1575,7 +1575,7 @@
 
                     <div class="control-grupo">
                         <label for="val-capital">Capital Principal ($ C o P):</label>
-                        <input type="number" id="val-capital" value="1000" oninput="ejecutarMotorCalculo()">
+                        <input type="number" id="val-capital" value="1000" step="any" oninput="ejecutarMotorCalculo()">
                     </div>
 
                     <div class="control-grupo">
@@ -1585,7 +1585,7 @@
 
                     <div class="control-grupo">
                         <label for="val-plazo">Plazo / Tiempo Contractual (n):</label>
-                        <input type="number" id="val-plazo" value="8" oninput="ejecutarMotorCalculo()">
+                        <input type="number" id="val-plazo" value="8" step="any" oninput="ejecutarMotorCalculo()">
                     </div>
 
                     <div class="control-grupo">
@@ -1669,46 +1669,14 @@
                 </div>
             </div>
 
+            <!-- 34 EJERCICIOS COMPLETOS DE LA UNIDAD 1 (SEMANAS 1 - 5) -->
             <div class="panel-modulo" id="seccion-ejercicios-u1">
-                <h3>Ejercicios Prácticos de Diapositivas (Semana 1 - 3)</h3>
+                <h3>Ejercicios Prácticos de Unidad 1 (34 Ejercicios • Semanas 1 - 5)</h3>
                 <p style="color: var(--text-muted); font-size: 13px;">
-                    Carga de manera instantánea los datos de los ejercicios resueltos en clases para comprobar los resultados analíticos y graficar su diagrama de tiempo.
+                    Selecciona cualquiera de los 34 ejercicios para cargar sus datos en el simulador de la Unidad 1 o graficar su diagrama de tiempo.
                 </p>
 
-                <div class="contenedor-ejercicios-grid">
-                    <div class="tarjeta-ejercicio" id="card-caso-1">
-                        <div>
-                            <h4>Préstamo Comercial (8 Meses)</h4>
-                            <p>Capital: $1,000. Tasa: 12% anual. Plazo: 8 meses. Evalúa el interés generado y el monto acumulado.</p>
-                        </div>
-                        <div class="botones-tarjeta-ejercicio">
-                            <button class="btn-cargar-caso" onclick="cargarCaso(1000, 12, 8, 'meses', false, 'card-caso-1')">Cargar Caso $1,000 (8 Meses)</button>
-                            <button class="btn-cargar-diagrama" onclick="cargarCaso(1000, 12, 8, 'meses', true, 'card-caso-1')">📊 Graficar en Diagrama de Tiempo</button>
-                        </div>
-                    </div>
-
-                    <div class="tarjeta-ejercicio" id="card-caso-2">
-                        <div>
-                            <h4>Inversión de Capital ($2,400)</h4>
-                            <p>Inversión de $2,400 al 9% anual simple durante 5 meses. Calcula la ganancia y el monto al vencimiento.</p>
-                        </div>
-                        <div class="botones-tarjeta-ejercicio">
-                            <button class="btn-cargar-caso" onclick="cargarCaso(2400, 9, 5, 'meses', false, 'card-caso-2')">Cargar Caso $2,400 (5 Meses)</button>
-                            <button class="btn-cargar-diagrama" onclick="cargarCaso(2400, 9, 5, 'meses', true, 'card-caso-2')">📊 Graficar en Diagrama de Tiempo</button>
-                        </div>
-                    </div>
-
-                    <div class="tarjeta-ejercicio" id="card-caso-3">
-                        <div>
-                            <h4>Cálculo con Días Exactos ($40,000)</h4>
-                            <p>Capital de $40,000 en 1 año, 7 meses y 21 días (equivalente a 591 días comerciales) al 24% anual.</p>
-                        </div>
-                        <div class="botones-tarjeta-ejercicio">
-                            <button class="btn-cargar-caso" onclick="cargarCaso(40000, 24, 591, 'dias', false, 'card-caso-3')">Cargar Caso $40,000 (591 Días)</button>
-                            <button class="btn-cargar-diagrama" onclick="cargarCaso(40000, 24, 591, 'dias', true, 'card-caso-3')">📊 Graficar en Diagrama de Tiempo</button>
-                        </div>
-                    </div>
-                </div>
+                <div class="contenedor-ejercicios-grid" id="contenedor-ejercicios-u1"></div>
             </div>
         </div>
 
@@ -1796,12 +1764,12 @@
                     <div class="inputs-dos-columnas oculto" id="u2-extra-gradiente">
                         <div class="control-grupo">
                             <label for="u2-gradiente">Gradiente ($ G o % g):</label>
-                            <input type="number" id="u2-gradiente" value="100" step="any" oninput="ejecutarMotorU2()">
+                            <input type="number" id="u2-gradiente" value="200" step="any" oninput="ejecutarMotorU2()">
                         </div>
                         <div class="control-grupo">
                             <label for="u2-tipo-gradiente">Tipo de Gradiente:</label>
                             <select id="u2-tipo-gradiente" onchange="ejecutarMotorU2()">
-                                <option value="aritmetico-creciente">Aritmético Creciente (+$G)</option>
+                                <option value="aritmetico-creciente" selected>Aritmético Creciente (+$G)</option>
                                 <option value="aritmetico-decreciente">Aritmético Decreciente (-$G)</option>
                                 <option value="geometrico-creciente">Geométrico Creciente (+%g)</option>
                                 <option value="geometrico-decreciente">Geométrico Decreciente (-%g)</option>
@@ -1829,61 +1797,51 @@
                             💾 Guardar en Base de Registro
                         </button>
                         <button class="btn-accion-secundario" onclick="abrirModalCronograma()">
-                            📊 Ver Cronograma de Flujos
+                            📊 Ver Cronograma de Flujo
                         </button>
                     </div>
                 </div>
 
                 <div class="panel-modulo">
-                    <h3>Resolución Desglosada Paso a Paso</h3>
-                    <p id="u2-desc-ecuacion" style="color: var(--text-muted); font-size: 13px; margin-bottom: 10px;">
+                    <h3>Esquema Analítico y Desglose Paso a Paso</h3>
+                    <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 10px;" id="u2-desc-ecuacion">
                         Fórmula de Valor Presente para rentas vencidas / ordinarias (Teorema 5.2):
                     </p>
 
                     <div class="visor-formula" id="u2-visor-formula">C = R × [1 - (1 + i/p)^(-np)] / (i/p)</div>
 
                     <div class="caja-desglose-pasos">
-                        <h4>Desglose Computacional por Partes:</h4>
-                        <div class="paso-fila">
-                            <span id="paso-1-lbl">1. Tasa por periodo (i / p):</span>
-                            <span id="paso-1-val">1.0900%</span>
-                        </div>
-                        <div class="paso-fila">
-                            <span id="paso-2-lbl">2. Potencia (1 + i/p)^(-np):</span>
-                            <span id="paso-2-val">0.926921</span>
-                        </div>
-                        <div class="paso-fila">
-                            <span id="paso-3-lbl">3. Numerador 1 - (1 + i/p)^(-np):</span>
-                            <span id="paso-3-val">0.073079</span>
-                        </div>
-                        <div class="paso-fila">
-                            <span id="paso-4-lbl">4. Factor de Valor Presente:</span>
-                            <span id="paso-4-val">6.704514</span>
-                        </div>
+                        <h4>Cálculo Intermedio Paso a Paso</h4>
+                        <div class="paso-fila"><span id="paso-1-lbl">1. Tasa por periodo (i / p):</span><span id="paso-1-val">1.0900%</span></div>
+                        <div class="paso-fila"><span id="paso-2-lbl">2. Potencia (1 + i/p)^(-np):</span><span id="paso-2-val">0.927275</span></div>
+                        <div class="paso-fila"><span id="paso-3-lbl">3. Numerador 1 - (1 + i/p)^(-np):</span><span id="paso-3-val">0.072725</span></div>
+                        <div class="paso-fila"><span id="paso-4-lbl">4. Factor de Valor Presente:</span><span id="paso-4-val">6.672018</span></div>
                     </div>
 
-                    <div style="padding: 12px 15px; background: rgba(46, 204, 113, 0.06); border-left: 3px solid var(--green-money); border-radius: 6px; margin-top: 15px;">
-                        <strong id="u2-titulo-base" style="color: var(--gold-light); font-size: 13px;">Criterio Metodológico:</strong>
-                        <p id="u2-texto-base" style="color: var(--text-muted); font-size: 12px; margin-top: 4px; line-height: 1.5;">
-                            Los pagos periódicos iguales (R) se evalúan al final de cada periodo. Cuando la fecha de inicio o término es incierta (Anualidad Eventual), se apoya en probabilidades de supervivencia y tablas demográficas.
+                    <div style="padding: 12px 15px; background: rgba(214, 175, 55, 0.05); border-left: 3px solid var(--gold-primary); border-radius: 6px; margin-top: 15px;">
+                        <strong style="color: var(--gold-light); font-size: 13px;" id="u2-titulo-base">Anualidad Ordinaria / Vencida:</strong>
+                        <p style="color: var(--text-muted); font-size: 12px; margin-top: 4px;" id="u2-texto-base">
+                            Los pagos periódicos iguales (R) se efectúan al final de cada periodo. Descuenta cada cuota al inicio del plazo para determinar el valor presente (C).
                         </p>
                     </div>
 
-                    <!-- IMAGEN GATITO MONEY EN SIMULADOR UNIDAD 2 -->
                     <div class="contenedor-gatito-u2">
-                        <img src="https://raw.githubusercontent.com/hellsing14cruet-commits/Gatitos-money/main/Gatito%20money.jpg" alt="Gatito Money - Simulador Unidad 2" onclick="abrirLightbox(this.src)" onerror="this.style.display='none'">
+                        <img src="https://raw.githubusercontent.com/hellsing14cruet-commits/Gatitos-money/main/Gatito%20money%201.jpg" alt="Gatito Money Unidad 2" onclick="abrirLightbox(this.src)" onerror="this.src='https://raw.githubusercontent.com/hellsing14cruet-commits/Gatitos-money/main/Gatito%20money%202.jpg';">
                     </div>
                 </div>
             </div>
 
-            <!-- DIAGRAMA DE PORCENTAJE CONECTADO AL SIMULADOR UNIDAD 2 Y EJEMPLOS -->
+            <!-- DIAGRAMA DE PORCENTAJE CONECTADO EN TIEMPO REAL - UNIDAD 2 -->
             <div class="panel-modulo panel-porcentaje-u2" id="panel-diagrama-porcentaje-u2">
                 <div class="cabecera-diagrama-u1">
                     <div>
-                        <h3>Diagrama de Porcentaje Financiero (Conectado al Simulador)</h3>
+                        <h3>Diagrama de Porcentaje en Tiempo Real • Unidad 2</h3>
                         <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;" id="subtitulo-diagrama-porcentaje-u2">
-                            Composición porcentual dinámica calculada según los valores actuales del simulador.
+                            Anualidad Ordinaria: proporción entre capital presente e intereses del crédito.
                         </p>
+                    </div>
+                    <div class="resumen-linea-tiempo" id="resumen-porcentaje-u2">
+                        VP: 95.78% | Intereses: 4.22% | i_p: 1.09%
                     </div>
                 </div>
 
@@ -1891,78 +1849,96 @@
                     <div>
                         <div class="barra-porcentaje-bloque">
                             <div class="barra-porcentaje-cabecera">
-                                <span id="pct-lbl-1" style="color: var(--gold-light);">Proporción Principal / Capital Presente</span>
-                                <span id="pct-val-1" style="color: var(--gold-primary); font-family: monospace;">95.78%</span>
+                                <span id="pct-lbl-1" style="color: var(--gold-light);">Valor Presente (C) sobre Total Pagado</span>
+                                <span id="pct-val-1" style="color: var(--gold-primary);">95.78%</span>
                             </div>
                             <div class="barra-porcentaje-pista">
-                                <div class="barra-porcentaje-relleno" id="pct-bar-1" style="background: linear-gradient(90deg, #a68420, #d4af37); width: 95.78%;"></div>
+                                <div class="barra-porcentaje-relleno" id="pct-bar-1" style="width: 95.78%; background: linear-gradient(90deg, #a68420, #d4af37);"></div>
                             </div>
                         </div>
 
                         <div class="barra-porcentaje-bloque">
                             <div class="barra-porcentaje-cabecera">
-                                <span id="pct-lbl-2" style="color: var(--green-money);">Proporción Intereses / Ajuste</span>
-                                <span id="pct-val-2" style="color: var(--green-money); font-family: monospace;">4.22%</span>
+                                <span id="pct-lbl-2" style="color: var(--green-money);">Intereses Totales sobre Total Pagado</span>
+                                <span id="pct-val-2" style="color: var(--green-money);">4.22%</span>
                             </div>
                             <div class="barra-porcentaje-pista">
-                                <div class="barra-porcentaje-relleno" id="pct-bar-2" style="background: linear-gradient(90deg, #1e8449, #2ecc71); width: 4.22%;"></div>
+                                <div class="barra-porcentaje-relleno" id="pct-bar-2" style="width: 4.22%; background: linear-gradient(90deg, #1e8449, #2ecc71);"></div>
                             </div>
                         </div>
 
                         <div class="barra-porcentaje-bloque" style="margin-bottom: 0;">
                             <div class="barra-porcentaje-cabecera">
-                                <span id="pct-lbl-3" style="color: var(--text-muted);">Tasa Periódica Aplicada (i / p)</span>
-                                <span id="pct-val-3" style="color: var(--gold-light); font-family: monospace;">1.09%</span>
+                                <span id="pct-lbl-3" style="color: var(--text-muted);">Tasa Periódica (i / p)</span>
+                                <span id="pct-val-3" style="color: var(--gold-light);">1.09%</span>
                             </div>
                             <div class="barra-porcentaje-pista">
-                                <div class="barra-porcentaje-relleno" id="pct-bar-3" style="background: linear-gradient(90deg, #2980b9, #3498db); width: 1.09%;"></div>
+                                <div class="barra-porcentaje-relleno" id="pct-bar-3" style="width: 1.09%; background: linear-gradient(90deg, #d4af37, #2ecc71);"></div>
                             </div>
                         </div>
                     </div>
 
                     <div class="caja-anillo-porcentaje">
-                        <div class="anillo-porcentaje-visual" id="anillo-porcentaje-u2" style="background: conic-gradient(#d4af37 0% 95.78%, #2ecc71 95.78% 100%);">
+                        <div class="anillo-porcentaje-visual" id="anillo-porcentaje-u2">
                             <div class="anillo-porcentaje-centro">
-                                <span class="anillo-porcentaje-cifra" id="anillo-cifra-u2">95.8%</span>
-                                <span class="anillo-porcentaje-sub" id="anillo-sub-u2">Peso Principal</span>
+                                <div class="anillo-porcentaje-cifra" id="anillo-cifra-u2">95.8%</div>
+                                <div class="anillo-porcentaje-sub">Peso Principal</div>
                             </div>
                         </div>
-                        <p id="resumen-porcentaje-u2" style="font-size: 12px; color: var(--text-muted); font-family: monospace; line-height: 1.45;">
-                            Principal: 95.78% | Intereses: 4.22%
-                        </p>
+                        <div style="font-size: 12px; color: var(--text-muted);">
+                            <span style="color: var(--gold-primary); font-weight: 700;">■</span> Componente 1  | 
+                            <span style="color: var(--green-money); font-weight: 700;">■</span> Componente 2
+                        </div>
                     </div>
                 </div>
             </div>
 
+            <!-- EJEMPLOS DE ANUALIDADES Y CONTINGENCIAS CON ENUNCIADOS COMPLETOS -->
             <div class="panel-modulo" id="seccion-ejemplos-u2">
                 <h3>Ejemplos de Anualidades y Contingencias</h3>
                 <p style="color: var(--text-muted); font-size: 13px;">
-                    Carga de manera instantánea los datos de los ejemplos resueltos para comprobar los resultados analíticos y actualizar el diagrama de porcentaje:
+                    Carga de manera instantánea los datos de los ejemplos resueltos con sus enunciados completos para comprobar los resultados analíticos y actualizar el diagrama de porcentaje.
                 </p>
 
                 <div class="contenedor-ejercicios-grid">
-                    <div class="tarjeta-ejercicio">
+                    <div class="tarjeta-ejercicio" id="u2-caso-1">
                         <div>
                             <h4>Equipo de Cómputo (Ordinaria)</h4>
-                            <p>Renta vencida R = $25,000, tasa i = 13.08% anual capitalizable por meses (p = 12), plazo np = 7 meses. Calcula Valor Presente ($167,612.86).</p>
+                            <p><strong>Enunciado completo:</strong> Una empresa adquiere un equipo de cómputo mediante pagos vencidos de $25,000 al final de cada mes durante 7 meses (np = 7, p = 12), pactados a una tasa nominal anual del 13.08% capitalizable mensualmente. Calcula el valor presente / costo de contado (C) y los intereses totales del crédito.</p>
                         </div>
-                        <button class="btn-cargar-caso" onclick="cargarCasoU2('anualidad-ordinaria', 25000, 13.08, 7, '12')">Cargar Caso $25,000 (7 Meses)</button>
+                        <div class="botones-tarjeta-ejercicio">
+                            <button class="btn-cargar-caso" onclick="cargarCasoU2('anualidad-ordinaria', 25000, 13.08, 7, 12)">Cargar Caso $25,000 (7 Meses)</button>
+                        </div>
                     </div>
 
-                    <div class="tarjeta-ejercicio">
+                    <div class="tarjeta-ejercicio" id="u2-caso-2">
                         <div>
                             <h4>Cuenta de Ahorros (Anticipada)</h4>
-                            <p>Depósito al inicio de mes R = $1,500, tasa i = 24% anual capitalizable por meses (p = 12), plazo np = 24 meses. Calcula Monto ($46,545.45).</p>
+                            <p><strong>Enunciado completo:</strong> Una persona realiza depósitos anticipados al inicio de cada mes por un valor de $1,500 en una cuenta de ahorros que paga el 24% nominal anual capitalizable mensualmente (p = 12) durante 24 meses (np = 24). Determina el monto acumulado (M) al finalizar el plazo y los intereses ganados.</p>
                         </div>
-                        <button class="btn-cargar-caso" onclick="cargarCasoU2('anualidad-anticipada', 1500, 24, 24, '12')">Cargar Caso $1,500 (24 Meses)</button>
+                        <div class="botones-tarjeta-ejercicio">
+                            <button class="btn-cargar-caso" onclick="cargarCasoU2('anualidad-anticipada', 1500, 24, 24, 12)">Cargar Caso $1,500 (24 Meses)</button>
+                        </div>
                     </div>
 
-                    <div class="tarjeta-ejercicio">
+                    <div class="tarjeta-ejercicio" id="u2-caso-3">
                         <div>
                             <h4>Pensión Jubilación IESS (Eventual)</h4>
-                            <p>Renta mensual estimada R = $650, tasa i = 8.5% anual, horizonte estimado 180 meses con probabilidad de supervivencia Px = 88%.</p>
+                            <p><strong>Enunciado completo:</strong> Se estima una pensión mensual de jubilación del IESS de $650 a una tasa nominal anual del 8.5% capitalizable mensualmente (p = 12) en un horizonte estimado de 180 meses, considerando una probabilidad actuarial de supervivencia Px del 88%. Calcula el valor presente actuarial (VA) y el ajuste por contingencia.</p>
                         </div>
-                        <button class="btn-cargar-caso" onclick="cargarCasoU2('anualidad-eventual', 650, 8.5, 180, '12', 88)">Cargar Caso Eventual IESS</button>
+                        <div class="botones-tarjeta-ejercicio">
+                            <button class="btn-cargar-caso" onclick="cargarCasoU2('anualidad-eventual', 650, 8.5, 180, 12, 88)">Cargar Caso Eventual IESS</button>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta-ejercicio" id="u2-caso-4">
+                        <div>
+                            <h4>Gradiente Aritmético (Mantenimiento / Equipos)</h4>
+                            <p><strong>Enunciado completo:</strong> Una empresa necesita realizar desembolsos anuales con un primer pago de $1,000 al finalizar el primer año, aumentando $200 cada año durante 5 años (np = 5, p = 1), con una tasa de interés efectiva anual del 10%. Identifica los elementos, calcula el valor presente (VP = $5,163.15) y el valor futuro al finalizar el quinto año (VF = $8,315.30).</p>
+                        </div>
+                        <div class="botones-tarjeta-ejercicio">
+                            <button class="btn-cargar-caso" onclick="cargarCasoU2('gradiente', 1000, 10, 5, 1)">Cargar Caso Gradiente ($1,000 / 5 Años)</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2152,11 +2128,11 @@
             </div>
         </header>
 
-        <!-- FÓRMULAS EXCLUSIVAS UNIDAD 1 (27 IMÁGENES CONECTADAS A GITHUB + TEORÍA COMPLETA + 27 SIMULADORES BÁSICOS) -->
+        <!-- FÓRMULAS EXCLUSIVAS UNIDAD 1 -->
         <div id="bloque-formulas-u1" class="panel-modulo">
-            <h3>Seleccione una Fórmula para ver la Imagen, su Concepto y su Simulador Básico (27 Opciones)</h3>
+            <h3>Seleccione una Fórmula para ver la Imagen, su Concepto y su Simulador Básico (17 Opciones)</h3>
             <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px;">
-                Haz clic sobre cualquier tema o sobre la imagen inferior para interactuar con el simulador básico correspondiente a cada una de las 27 fórmulas:
+                Haz clic sobre cualquier tema o sobre la imagen inferior para interactuar con el simulador básico correspondiente a cada fórmula:
             </p>
 
             <div class="formulas-grid-scroll" id="grid-formulas-u1"></div>
@@ -2177,7 +2153,7 @@
                 </div>
             </div>
 
-            <!-- SIMULADOR BÁSICO INTERACTIVO DE CADA UNO DE LOS 27 CONCEPTOS -->
+            <!-- SIMULADOR BÁSICO INTERACTIVO DE CADA UNO DE LOS CONCEPTOS -->
             <div class="caja-simulador-formula-u1" id="contenedor-simulador-formula-u1">
                 <div class="cabecera-sim-formula-u1">
                     <h4 id="titulo-sim-formula-u1">Simulador Básico #1: Progresiones Aritméticas</h4>
@@ -2374,7 +2350,222 @@
         const BASE_URL_FORMULAS_U1 = 'https://raw.githubusercontent.com/hellsing14cruet-commits/formulaimagenes/main/';
         const BASE_URL_TEORIA_U1 = 'https://raw.githubusercontent.com/hellsing14cruet-commits/Intrumetos-web/main/';
 
-        // CATÁLOGO COMPLETO DE LAS 27 FÓRMULAS UNIDAD 1 CON TEORÍA COMPLEMENTARIA Y 27 SIMULADORES BÁSICOS
+        // 34 EJERCICIOS DE LA UNIDAD 1 (SEMANAS 1 - 5) CON SUS ENUNCIADOS COMPLETOS
+        const EJERCICIOS_U1_COMPLETOS = [
+            // Semana 2 (S2-U1_IE_2C.pdf)
+            {
+                id: 'u1-ej-1',
+                titulo: 'Ejercicio 1 • Semana 2',
+                enunciado: 'Capital: $1.000, Tasa: 12% anual, Plazo: 8 meses (Préstamo de 8 meses).',
+                c: 1000, i: 12, n: 8, base: 'meses'
+            },
+            {
+                id: 'u1-ej-2',
+                titulo: 'Ejercicio 2 • Semana 2',
+                enunciado: 'Una persona invierte $2.400 al 9% anual simple durante 5 meses. ¿Cuánto gana en intereses? ¿Cuál es el monto al vencimiento?',
+                c: 2400, i: 9, n: 5, base: 'meses'
+            },
+            {
+                id: 'u1-ej-3',
+                titulo: 'Ejercicio 3 • Semana 2',
+                enunciado: 'Capital de $1.000, tasa de 10% anual y plazo de 3 años (comparación entre interés simple e interés compuesto).',
+                c: 1000, i: 10, n: 3, base: 'anos'
+            },
+            {
+                id: 'u1-ej-4',
+                titulo: 'Ejercicio 4 • Semana 2',
+                enunciado: '¿Qué interés produce un capital de $40.000,00 en 1 año 7 meses y 21 días, al 24% anual?',
+                c: 40000, i: 24, n: 591, base: 'dias'
+            },
+            {
+                id: 'u1-ej-5',
+                titulo: 'Ejercicio 5 • Semana 2',
+                enunciado: '¿Qué capital con tasa de interés del 12% anual produce intereses de 15.000 en 10 meses?',
+                c: 150000, i: 12, n: 10, base: 'meses'
+            },
+
+            // Semana 3 (S3-U1_IE_2C.pdf)
+            {
+                id: 'u1-ej-6',
+                titulo: 'Ejercicio 6 • Semana 3',
+                enunciado: '¿Cuál es la tasa de interés a la que ha estado invertido un capital de $110.000,00 que durante dos años y 5 meses produjo $39.875,00 de interés?',
+                c: 110000, i: 15, n: 29, base: 'meses'
+            },
+            {
+                id: 'u1-ej-7',
+                titulo: 'Ejercicio 7 • Semana 3',
+                enunciado: '¿Qué tiempo habrá estado invertido un capital de $85.000 que produjo un interés de $35.700 a una tasa anual de 21%?',
+                c: 85000, i: 21, n: 2, base: 'anos'
+            },
+            {
+                id: 'u1-ej-8',
+                titulo: 'Ejercicio 8 • Semana 3',
+                enunciado: 'Se pagarán $1.100 dentro de un año. La tasa simple es 10% anual (Descuento racional simple).',
+                c: 1000, i: 10, n: 1, base: 'anos'
+            },
+            {
+                id: 'u1-ej-9',
+                titulo: 'Ejercicio 9 • Semana 3',
+                enunciado: 'Encontrar el valor presente, al 6% de interés simple, de $1.500 con vencimiento en 9 meses.',
+                c: 1435.41, i: 6, n: 9, base: 'meses'
+            },
+            {
+                id: 'u1-ej-10',
+                titulo: 'Ejercicio 10 • Semana 3',
+                enunciado: '¿Cuánto deberá invertirse al 5.1% simple anual el 15 de febrero, para disponer de $7,000 el 9 de mayo, de $15,500 el 20 de junio, y de $10,000 el 23 de diciembre?',
+                c: 32500, i: 5.1, n: 180, base: 'dias'
+            },
+            {
+                id: 'u1-ej-11',
+                titulo: 'Ejercicio 11 • Semana 3',
+                enunciado: 'Adriana deposita $15,000 el 15 de diciembre y $10,000 el 11 de marzo, retiró $9,500 el 28 de enero. Valora todo al 9 de mayo con i = 12.48% simple anual.',
+                c: 15500, i: 12.48, n: 144, base: 'dias'
+            },
+            {
+                id: 'u1-ej-12',
+                titulo: 'Ejercicio 12 • Semana 3',
+                enunciado: 'En la fecha, B debe $1000 por un préstamo con vencimiento en 6 meses, contratado originalmente a 1½ años a la tasa de 4% y debe, además, $2500 con vencimiento en 9 meses, sin intereses. Él desea pagar $2000 de inmediato y liquidar el saldo mediante un pago único dentro de un año. Suponiendo un rendimiento de 5% y considerando la fecha focal dentro de un año, determinar el pago único mencionado.',
+                c: 3500, i: 5, n: 12, base: 'meses'
+            },
+            {
+                id: 'u1-ej-13',
+                titulo: 'Ejercicio 13 • Semana 3',
+                enunciado: 'Un chulquero ofrece en préstamo $30.000 por 8 meses y cobra una tasa de 35% por anticipado: a) ¿Cuál es el descuento realizado? b) ¿Cuál es el capital líquido a recibir? (Incluye además el cálculo de la tasa de interés real al vencimiento).',
+                c: 30000, i: 35, n: 8, base: 'meses'
+            },
+
+            // Semana 4 (S4-U1_IE_2C.pdf)
+            {
+                id: 'u1-ej-14',
+                titulo: 'Ejercicio 14 • Semana 4',
+                enunciado: 'Obtenga el monto que se acumula en 1 año, si un capital de $100 se invierte al 10% compuesto trimestralmente.',
+                c: 100, i: 10, n: 1, base: 'anos'
+            },
+            {
+                id: 'u1-ej-15',
+                titulo: 'Ejercicio 15 • Semana 4',
+                enunciado: 'a) ¿Qué capital debe invertirse ahora al 12.69% anual capitalizable por bimestre para tener $40,000 en 10 meses? b) ¿A cuánto ascienden los intereses?',
+                c: 36000, i: 12.69, n: 10, base: 'meses'
+            },
+            {
+                id: 'u1-ej-16',
+                titulo: 'Ejercicio 16 • Semana 4',
+                enunciado: 'Obtenga el monto que se acumula en tres años, si un capital de $65,000 se invierte al 10% compuesto por semestre.',
+                c: 65000, i: 10, n: 3, base: 'anos'
+            },
+            {
+                id: 'u1-ej-17',
+                titulo: 'Ejercicio 17 (Ej. 5) • Semana 4',
+                enunciado: '(Ej. 5) ¿Qué capital debe invertir en una cuenta que paga el 13.6% anual capitalizable por mes, para disponer de $13,000 en 7 meses?',
+                c: 12000, i: 13.6, n: 7, base: 'meses'
+            },
+            {
+                id: 'u1-ej-18',
+                titulo: 'Ejercicio 18 (Ej. 6) • Semana 4',
+                enunciado: '(Ej. 6) ¿Cuánto se acumula en una cuenta de ahorros que reditúa el 18.6% anual capitalizable por bimestre en un plazo de 2 años, si se invierten $35,000?',
+                c: 35000, i: 18.6, n: 2, base: 'anos'
+            },
+            {
+                id: 'u1-ej-19',
+                titulo: 'Ejercicio 19 (Ej. 7) • Semana 4',
+                enunciado: '(Ej. 7) ¿En cuánto tiempo se duplica un capital que se invierte al 11.2% anual compuesto por semana?',
+                c: 1000, i: 11.2, n: 12, base: 'meses'
+            },
+            {
+                id: 'u1-ej-20',
+                titulo: 'Ejercicio 20 (Ej. 8) • Semana 4',
+                enunciado: '(Ej. 8) ¿Con qué tasa de interés anual compuesto por quincena un capital crece 45% en dos años?',
+                c: 1000, i: 22.5, n: 2, base: 'anos'
+            },
+            {
+                id: 'u1-ej-21',
+                titulo: 'Ejercicio 21 (Ej. 9) • Semana 4',
+                enunciado: '(Ej. 9) El 3 de marzo se firma un pagaré por un préstamo de $35,000 con vencimiento al 3 de junio siguiente. ¿Cuál es el valor nominal si se tienen intereses del 15.3% anual compuesto por mes?',
+                c: 35000, i: 15.3, n: 3, base: 'meses'
+            },
+            {
+                id: 'u1-ej-22',
+                titulo: 'Ejercicio 22 (Ej. 10) • Semana 4',
+                enunciado: '(Ej. 10) ¿En cuánto tiempo se liquidará un crédito de $175,000 con intereses del 24.96% compuesto por quincena y un pago al final de $230,000?',
+                c: 175000, i: 24.96, n: 12, base: 'meses'
+            },
+            {
+                id: 'u1-ej-23',
+                titulo: 'Ejercicio 23 (Ej. 11) • Semana 4',
+                enunciado: '(Ej. 11) Se compra una computadora con $5,600 de anticipo y un pago por $10,000 a los 2 meses de la compra. ¿Cuál es el precio de contado si se tienen cargos del 18.72% compuesto por mes?',
+                c: 15293.92, i: 18.72, n: 2, base: 'meses'
+            },
+            {
+                id: 'u1-ej-24',
+                titulo: 'Ejercicio 24 (Ej. 12) • Semana 4',
+                enunciado: '(Ej. 12) Un televisor cuyo precio es de $4,500 se liquida con $5,200 a los cinco meses. ¿Cuál es la tasa de interés anual capitalizable por quincena?',
+                c: 4500, i: 15.55, n: 5, base: 'meses'
+            },
+            {
+                id: 'u1-ej-25',
+                titulo: 'Ejercicio 25 (Ej. 13) • Semana 4',
+                enunciado: '(Ej. 13) ¿Qué día se cancela con $21,000 un crédito de $18,750, concedido el 5 de junio con cargos del 16.72% compuesto por día?',
+                c: 18750, i: 16.72, n: 244, base: 'dias'
+            },
+            {
+                id: 'u1-ej-26',
+                titulo: 'Ejercicio 26 (Ej. 14) • Semana 4',
+                enunciado: '(Ej. 14) ¿Cuál es el precio de 5 impresoras que se pagan con un anticipo del 30% y dos abonos de $7,000 y $9,000, respectivamente, a 2 y 3 meses de la compra? Suponga intereses del 9.6% anual con capitalización quincenal.',
+                c: 15726.35, i: 9.6, n: 3, base: 'meses'
+            },
+            {
+                id: 'u1-ej-27',
+                titulo: 'Ejercicio 27 (Ej. 15) • Semana 4',
+                enunciado: '(Ej. 15) Se compra un refrigerador que de contado cuesta $7,850, el cual se paga con un anticipo del 35% y un pago adicional de $5,650. ¿Cuánto tiempo después de la compra se hace este pago, si se pagan intereses del 18.6% capitalizable por semana?',
+                c: 5102.50, i: 18.6, n: 3, base: 'meses'
+            },
+            {
+                id: 'u1-ej-28',
+                titulo: 'Ejercicio 28 • Semana 4',
+                enunciado: '¿Cuál es la tasa anual capitalizable por semestre equivalente al 12.96% anual compuesto por mes?',
+                c: 1000, i: 12.96, n: 6, base: 'meses'
+            },
+            {
+                id: 'u1-ej-29',
+                titulo: 'Ejercicio 29 • Semana 4',
+                enunciado: 'Para invertir un capital, el arquitecto Gómez tiene las siguientes opciones: a) Inversión a plazo fijo con interés del 21.5% capitalizable por semestre. b) Certificados que abonan el 20.6% capitalizable cada semana. c) Bonos que le dan a ganar el 20.68% compuesto por mes.',
+                c: 10000, i: 20.68, n: 12, base: 'meses'
+            },
+
+            // Semana 5 (S5-U1_IE_2C.pdf)
+            {
+                id: 'u1-ej-30',
+                titulo: 'Ejercicio 30 • Semana 5',
+                enunciado: 'Se depositan $2.000 al 3% efectivo mensual durante 6 meses. ¿Cuál es el monto?',
+                c: 2000, i: 36, n: 6, base: 'meses'
+            },
+            {
+                id: 'u1-ej-31',
+                titulo: 'Ejercicio 31 • Semana 5',
+                enunciado: '¿Cuánto se debe invertir hoy para obtener $5.000 dentro de 10 meses al 2% mensual?',
+                c: 4101.74, i: 24, n: 10, base: 'meses'
+            },
+            {
+                id: 'u1-ej-32',
+                titulo: 'Ejercicio 32 • Semana 5',
+                enunciado: 'Una deuda de $3.000 vence hoy y otra de $2.000 vence en 2 meses. Se propone pagar $2.000 hoy y X en 3 meses. Tasa: 2% mensual. Fecha focal: mes 3.',
+                c: 5000, i: 24, n: 3, base: 'meses'
+            },
+            {
+                id: 'u1-ej-33',
+                titulo: 'Ejercicio 33 • Semana 5',
+                enunciado: 'Digna Abreu recibió $78,000.00 prestados con intereses al 24% anual convertible mensual, comprometiéndose a liquidar dicha deuda mediante 3 pagos: $18,000.00 al cabo de 1½ meses, $30,000.00 dentro de 4 meses y un último pago al cabo de 8 meses. Determine la cuantía del tercer pago y el interés total pagado (FF a los 8 meses).',
+                c: 78000, i: 24, n: 8, base: 'meses'
+            },
+            {
+                id: 'u1-ej-34',
+                titulo: 'Ejercicio 34 • Semana 5',
+                enunciado: 'Resuelva nuevamente el ejemplo anterior situando la fecha focal (FF) a los 4 meses.',
+                c: 78000, i: 24, n: 4, base: 'meses'
+            }
+        ];
+
+        // CATÁLOGO COMPLETO DE LAS FÓRMULAS UNIDAD 1 CON TEORÍA COMPLEMENTARIA Y SIMULADORES BÁSICOS
         const CATALOGO_FORMULAS_U1 = [
             {
                 archivo: 'pagina 61.PNG',
@@ -2554,211 +2745,6 @@
                     return {
                         detalle: `D = $${v.m} × ${(v.d/100).toFixed(4)} × (${v.t}/360)`,
                         resultado: `Descuento (D) = $${desc.toFixed(2)}`
-                    };
-                }
-            },
-            {
-                archivo: 'pagina 134.PNG',
-                titulo: 'Valor Comercial o Efectivo',
-                sub: 'Página 134',
-                desc: 'Valor líquido recibido tras deducir el descuento bancario: P = M(1 - d · t).',
-                teoriaExtra: 'Es el importe neto que percibe quien negocia un pagaré o letra de cambio anticipadamente en una entidad financiera.',
-                ecuacion: 'P = M · [1 - d · (t / 360)]',
-                campos: [
-                    { id: 'm', label: 'Valor Nominal ($ M)', val: 5000 },
-                    { id: 'd', label: 'Tasa Descuento Anual (% d)', val: 18 },
-                    { id: 't', label: 'Días antes del Vencimiento', val: 90 }
-                ],
-                calcular: (v) => {
-                    const p = v.m * (1 - (v.d / 100) * (v.t / 360));
-                    return {
-                        detalle: `P = $${v.m} × [1 - ${(v.d/100).toFixed(4)} × (${v.t}/360)]`,
-                        resultado: `Valor Líquido (P) = $${p.toFixed(2)}`
-                    };
-                }
-            },
-            {
-                archivo: 'pagina 151.jpg',
-                titulo: 'Ecuaciones de Valor Equivalente',
-                sub: 'Página 151',
-                desc: 'Igualación de conjuntos de obligaciones financieras en una fecha focal común.',
-                teoriaExtra: 'Permite refinanciar o consolidar deudas trasladando todos los flujos a una misma fecha focal mediante factores de capitalización y descuento.',
-                ecuacion: 'X = D1(1 + i·t1) + D2 / (1 + i·t2)',
-                campos: [
-                    { id: 'd1', label: 'Deuda Pasada ($ D1, 3 meses antes)', val: 1000 },
-                    { id: 'd2', label: 'Deuda Futura ($ D2, 4 meses después)', val: 2000 },
-                    { id: 'i', label: 'Tasa Acuerdo Anual (% i)', val: 12 }
-                ],
-                calcular: (v) => {
-                    const tasa = v.i / 100;
-                    const x = v.d1 * (1 + tasa * (3 / 12)) + v.d2 / (1 + tasa * (4 / 12));
-                    return {
-                        detalle: `X = $${v.d1}(1 + ${tasa}×3/12) + $${v.d2}/(1 + ${tasa}×4/12)`,
-                        resultado: `Pago Único Focal (X) = $${x.toFixed(2)}`
-                    };
-                }
-            },
-            {
-                archivo: 'pagina 168.PNG',
-                titulo: 'Interés Compuesto (Monto Futuro)',
-                sub: 'Página 168',
-                desc: 'Capitalización periódica de intereses donde los intereses generan nuevos intereses: M = C(1 + i/p)^(np).',
-                teoriaExtra: 'Es el estándar en operaciones de mediano y largo plazo: cada periodo liquida intereses que pasan a formar parte del nuevo capital base.',
-                ecuacion: 'M = C · (1 + i / 12)^n',
-                campos: [
-                    { id: 'c', label: 'Capital Inicial ($ C)', val: 3000 },
-                    { id: 'i', label: 'Tasa Nominal Anual (% i)', val: 12 },
-                    { id: 'n', label: 'Meses Capitalizables (n)', val: 12 }
-                ],
-                calcular: (v) => {
-                    const m = v.c * Math.pow(1 + (v.i / 100) / 12, v.n);
-                    return {
-                        detalle: `M = $${v.c} × (1 + ${((v.i/100)/12).toFixed(4)})^${v.n}`,
-                        resultado: `Monto Compuesto (M) = $${m.toFixed(2)}`
-                    };
-                }
-            },
-            {
-                archivo: 'pagina 178.PNG',
-                titulo: 'Tasa Efectiva y Nominal Equivalente',
-                sub: 'Página 178',
-                desc: 'Conversión entre tasas nominales capitalizables y tasas efectivas anuales equivalentes.',
-                teoriaExtra: 'La tasa efectiva anual refleja el rendimiento real tras considerar la frecuencia de capitalización; a mayor frecuencia, mayor rendimiento efectivo.',
-                ecuacion: 'e = (1 + j / m)^m - 1',
-                campos: [
-                    { id: 'j', label: 'Tasa Nominal Anual (% j)', val: 12 },
-                    { id: 'm', label: 'Capitalizaciones por Año (m)', val: 12 }
-                ],
-                calcular: (v) => {
-                    const ef = v.m > 0 ? (Math.pow(1 + (v.j / 100) / v.m, v.m) - 1) * 100 : 0;
-                    return {
-                        detalle: `e = (1 + ${(v.j/100).toFixed(4)} / ${v.m})^${v.m} - 1`,
-                        resultado: `Tasa Efectiva Anual = ${ef.toFixed(4)}%`
-                    };
-                }
-            },
-            {
-                archivo: 'pagina 230.PNG',
-                titulo: 'Valor Presente a Interés Compuesto',
-                sub: 'Página 230',
-                desc: 'Descuento compuesto de un capital futuro hacia el presente: C = M(1 + i/p)^(-np).',
-                teoriaExtra: 'Trae al presente un monto futuro aplicando descuento compuesto; es esencial para evaluar inversiones y obligaciones a plazo.',
-                ecuacion: 'C = M · (1 + i / 12)^(-n)',
-                campos: [
-                    { id: 'm', label: 'Monto Futuro ($ M)', val: 5000 },
-                    { id: 'i', label: 'Tasa Nominal Anual (% i)', val: 12 },
-                    { id: 'n', label: 'Meses de Descuento (n)', val: 18 }
-                ],
-                calcular: (v) => {
-                    const c = v.m * Math.pow(1 + (v.i / 100) / 12, -v.n);
-                    return {
-                        detalle: `C = $${v.m} × (1 + ${((v.i/100)/12).toFixed(4)})^(-${v.n})`,
-                        resultado: `Valor Presente (C) = $${c.toFixed(2)}`
-                    };
-                }
-            },
-            {
-                archivo: 'pagina 240.PNG',
-                titulo: 'Cálculo del Tiempo (n) en Interés Compuesto',
-                sub: 'Página 240',
-                desc: 'Aplicación de logaritmos para determinar el número de periodos de capitalización.',
-                teoriaExtra: 'Permite estimar en cuántos periodos un capital inicial alcanzará un monto meta dada una tasa periódica de interés compuesto.',
-                ecuacion: 'n = ln(M / C) / ln(1 + i / 12)',
-                campos: [
-                    { id: 'c', label: 'Capital Inicial ($ C)', val: 2000 },
-                    { id: 'm', label: 'Monto Objetivo ($ M)', val: 2600 },
-                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 }
-                ],
-                calcular: (v) => {
-                    const ip = (v.i / 100) / 12;
-                    const n = (v.c > 0 && v.m > 0 && ip > 0) ? Math.log(v.m / v.c) / Math.log(1 + ip) : 0;
-                    return {
-                        detalle: `n = ln(${v.m} / ${v.c}) / ln(1 + ${ip.toFixed(4)})`,
-                        resultado: `Plazo (n) = ${n.toFixed(2)} meses`
-                    };
-                }
-            },
-            {
-                archivo: 'pagina 249.PNG',
-                titulo: 'Cálculo de la Tasa (i) en Interés Compuesto',
-                sub: 'Página 249',
-                desc: 'Determinación de la tasa periódica de rendimiento o costo financiero.',
-                teoriaExtra: 'Permite identificar la rentabilidad implícita de una inversión o el costo financiero real de una operación de capitalización.',
-                ecuacion: 'i_p = (M / C)^(1 / n) - 1',
-                campos: [
-                    { id: 'c', label: 'Capital Inicial ($ C)', val: 1000 },
-                    { id: 'm', label: 'Monto Final ($ M)', val: 1268.24 },
-                    { id: 'n', label: 'Número de Periodos (n)', val: 24 }
-                ],
-                calcular: (v) => {
-                    const ip = (v.c > 0 && v.n > 0) ? (Math.pow(v.m / v.c, 1 / v.n) - 1) * 100 : 0;
-                    return {
-                        detalle: `i_p = (${v.m} / ${v.c})^(1/${v.n}) - 1`,
-                        resultado: `Tasa Periódica = ${ip.toFixed(4)}% (Anual: ${(ip*12).toFixed(2)}%)`
-                    };
-                }
-            },
-            {
-                archivo: 'pagina 314.PNG',
-                titulo: 'Anualidades Ordinarias (Monto)',
-                sub: 'Página 314',
-                desc: 'Acumulación futura de una serie uniforme de pagos realizados al final de cada periodo.',
-                teoriaExtra: 'Cada cuota vencida acumula intereses desde el momento en que se realiza hasta el final del plazo total de la serie.',
-                ecuacion: 'M = R · [(1 + i_p)^n - 1] / i_p',
-                campos: [
-                    { id: 'r', label: 'Renta Periódica ($ R)', val: 500 },
-                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 },
-                    { id: 'n', label: 'Número de Pagos (n)', val: 12 }
-                ],
-                calcular: (v) => {
-                    const ip = (v.i / 100) / 12;
-                    const m = ip > 0 ? v.r * (Math.pow(1 + ip, v.n) - 1) / ip : v.r * v.n;
-                    return {
-                        detalle: `M = $${v.r} × [(1 + ${ip.toFixed(4)})^${v.n} - 1] / ${ip.toFixed(4)}`,
-                        resultado: `Monto Acumulado (M) = $${m.toFixed(2)}`
-                    };
-                }
-            },
-            {
-                archivo: 'pagina 317.PNG',
-                titulo: 'Anualidades Ordinarias (Valor Presente)',
-                sub: 'Página 317',
-                desc: 'Valor actual de una serie de rentas periódicas vencidas.',
-                teoriaExtra: 'Determina el monto financiado o valor presente equivalente a una serie de cuotas iguales pagadas al final de cada periodo.',
-                ecuacion: 'C = R · [1 - (1 + i_p)^(-n)] / i_p',
-                campos: [
-                    { id: 'r', label: 'Renta Periódica ($ R)', val: 800 },
-                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 },
-                    { id: 'n', label: 'Número de Pagos (n)', val: 12 }
-                ],
-                calcular: (v) => {
-                    const ip = (v.i / 100) / 12;
-                    const c = ip > 0 ? v.r * (1 - Math.pow(1 + ip, -v.n)) / ip : v.r * v.n;
-                    return {
-                        detalle: `C = $${v.r} × [1 - (1 + ${ip.toFixed(4)})^(-${v.n})] / ${ip.toFixed(4)}`,
-                        resultado: `Valor Presente (C) = $${c.toFixed(2)}`
-                    };
-                }
-            },
-            {
-                archivo: 'pagina 323.PNG',
-                titulo: 'Cálculo de la Renta (R) en Anualidades',
-                sub: 'Página 323',
-                desc: 'Determinación de la cuota periódica uniforme conocida la deuda o el monto objetivo.',
-                teoriaExtra: 'Es la base del cálculo de cuotas mensuales en préstamos amortizables o de aportes periódicos para alcanzar una meta.',
-                ecuacion: 'R = C · i_p / [1 - (1 + i_p)^(-n)]',
-                campos: [
-                    { id: 'c', label: 'Valor de la Deuda ($ C)', val: 10000 },
-                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 },
-                    { id: 'n', label: 'Número de Cuotas (n)', val: 24 }
-                ],
-                calcular: (v) => {
-                    const ip = (v.i / 100) / 12;
-                    const denom = 1 - Math.pow(1 + ip, -v.n);
-                    const r = (ip > 0 && denom > 0) ? (v.c * ip) / denom : (v.n > 0 ? v.c / v.n : 0);
-                    return {
-                        detalle: `R = ($${v.c} × ${ip.toFixed(4)}) / [1 - (1 + ${ip.toFixed(4)})^(-${v.n})]`,
-                        resultado: `Cuota Periódica (R) = $${r.toFixed(2)}`
                     };
                 }
             },
@@ -3065,13 +3051,13 @@
                 simTitulo: 'Simulador Básico U2 #6: Gradiente Aritmético',
                 ecuacion: 'VP = R·a_(n|i_p) + (G/i_p)·[a_(n|i_p) - n(1+i_p)^(-n)]',
                 campos: [
-                    { id: 'r', label: 'Cuota Base 1 ($ R)', val: 500 },
-                    { id: 'g', label: 'Gradiente Lineal ($ G)', val: 50 },
-                    { id: 'i', label: 'Tasa Anual Cap. Mensual (% i)', val: 12 },
-                    { id: 'n', label: 'Número de Periodos (n)', val: 12 }
+                    { id: 'r', label: 'Cuota Base 1 ($ R)', val: 1000 },
+                    { id: 'g', label: 'Gradiente Lineal ($ G)', val: 200 },
+                    { id: 'i', label: 'Tasa Anual Cap. Anual (% i)', val: 10 },
+                    { id: 'n', label: 'Número de Periodos (n)', val: 5 }
                 ],
                 calcular: (v) => {
-                    const ip = (v.i / 100) / 12;
+                    const ip = (v.i / 100) / 1;
                     const aNi = ip > 0 ? (1 - Math.pow(1 + ip, -v.n)) / ip : v.n;
                     const potNeg = Math.pow(1 + ip, -v.n);
                     const fGrad = ip > 0 ? (aNi - v.n * potNeg) / ip : 0;
@@ -3095,6 +3081,55 @@
 
         let historialOriginalU1 = JSON.parse(localStorage.getItem('uae_historial_u1')) || [];
         let baseRegistroU2 = JSON.parse(localStorage.getItem('uae_base_registro_u2')) || [];
+
+        function renderizarEjerciciosU1() {
+            const contenedor = document.getElementById('contenedor-ejercicios-u1');
+            if (!contenedor) return;
+
+            contenedor.innerHTML = EJERCICIOS_U1_COMPLETOS.map(ej => `
+                <div class="tarjeta-ejercicio" id="${ej.id}">
+                    <div>
+                        <h4>${ej.titulo}</h4>
+                        <p>${ej.enunciado}</p>
+                    </div>
+                    <div class="botones-tarjeta-ejercicio">
+                        <button class="btn-cargar-caso" onclick="cargarCaso(${ej.c}, ${ej.i}, ${ej.n}, '${ej.base}', false, '${ej.id}')">
+                            Cargar en Simulador Unidad 1
+                        </button>
+                        <button class="btn-cargar-diagrama" onclick="cargarCaso(${ej.c}, ${ej.i}, ${ej.n}, '${ej.base}', true, '${ej.id}')">
+                            📊 Graficar en Diagrama de Tiempo
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function cargarCaso(capital, tasa, plazo, base, enfocarDiagrama = false, idTarjeta = '') {
+            document.getElementById('val-capital').value = capital;
+            document.getElementById('val-tasa').value = tasa;
+            document.getElementById('val-plazo').value = plazo;
+            document.getElementById('val-base').value = base;
+            ejecutarMotorCalculo();
+
+            document.querySelectorAll('#seccion-ejercicios-u1 .tarjeta-ejercicio').forEach(card => {
+                card.classList.remove('activa-diagrama');
+            });
+            if (idTarjeta) {
+                const tarjetaSel = document.getElementById(idTarjeta);
+                if (tarjetaSel) tarjetaSel.classList.add('activa-diagrama');
+            }
+
+            if (enfocarDiagrama) {
+                const panelDiagrama = document.getElementById('panel-diagrama-tiempo-u1');
+                if (panelDiagrama) {
+                    panelDiagrama.classList.add('resaltado');
+                    panelDiagrama.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setTimeout(() => panelDiagrama.classList.remove('resaltado'), 1600);
+                }
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
 
         function inicializarCatalogoFormulasU1() {
             const grid = document.getElementById('grid-formulas-u1');
@@ -3244,7 +3279,7 @@
 
                 document.getElementById('subtitulo-nav-simulador').textContent = 'Unidad 1 • Interés Simple e Inversiones';
                 document.getElementById('subtitulo-nav-teoria').textContent = 'Unidad 1 • Fundamentos e Historial de Simulaciones';
-                document.getElementById('subtitulo-nav-formulas').textContent = 'Unidad 1 • Ecuaciones, Imágenes y 27 Simuladores Básicos';
+                document.getElementById('subtitulo-nav-formulas').textContent = 'Unidad 1 • Ecuaciones, Imágenes y Simuladores Básicos';
             } else {
                 simU1.classList.add('oculto');
                 simU2.classList.remove('oculto');
@@ -3351,76 +3386,50 @@
 
                 nodosHTML += `
                     <line x1="${xPos}" y1="${yAxis - 8}" x2="${xPos}" y2="${yAxis + 8}" stroke="#d4af37" stroke-width="2" />
-                    <circle cx="${xPos}" cy="${yAxis}" r="4.5" fill="#d4af37" />
-                    <text x="${xPos}" y="${yAxis + 25}" fill="#9ab3a6" font-size="11" font-family="monospace" text-anchor="middle">t=${tVal}</text>
-                    <text x="${xPos}" y="${yAxis - 16}" fill="#f3e5ab" font-size="10.5" font-family="monospace" text-anchor="middle">${fmtMid}</text>
+                    <circle cx="${xPos}" cy="${yAxis}" r="5" fill="#d4af37" />
+                    <text x="${xPos}" y="${yAxis + 24}" text-anchor="middle" fill="#9ab3a6" font-size="11" font-family="Segoe UI, sans-serif">${unidadSingular} ${tVal}</text>
+                    <text x="${xPos}" y="${yAxis - 16}" text-anchor="middle" fill="#f3e5ab" font-size="11" font-weight="700" font-family="Courier New, monospace">${fmtMid}</text>
                 `;
             }
 
             svg.innerHTML = `
                 <defs>
-                    <marker id="flecha-roja" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
-                        <path d="M0,0 L10,5 L0,10 z" fill="#e74c3c" />
+                    <marker id="flecha-roja-u1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#e74c3c" />
                     </marker>
-                    <marker id="flecha-verde" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
-                        <path d="M0,0 L10,5 L0,10 z" fill="#2ecc71" />
+                    <marker id="flecha-verde-u1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ecc71" />
                     </marker>
                 </defs>
 
-                <rect x="20" y="12" width="860" height="32" rx="8" fill="rgba(214, 175, 55, 0.08)" stroke="rgba(214, 175, 55, 0.3)" />
-                <text x="450" y="33" fill="#f3e5ab" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">
-                    Tasa Nominal: ${(i * 100).toFixed(2)}% anual  |  Plazo (n): ${n} ${etiquetaUnidad}  |  Interés Simple (I): ${fmtI}
+                <rect x="18" y="16" width="864" height="258" rx="10" fill="#040b07" stroke="rgba(214, 175, 55, 0.2)" stroke-width="1" />
+
+                <text x="450" y="42" text-anchor="middle" fill="#f3e5ab" font-size="13" font-weight="700" font-family="Segoe UI, sans-serif">
+                    Línea de Tiempo Financiera • Tasa Nominal Anual: ${(i * 100).toFixed(2)}% | Interés Devengado (I): ${fmtI}
                 </text>
 
-                <line x1="${x0 - 20}" y1="${yAxis}" x2="${xEnd + 20}" y2="${yAxis}" stroke="#d4af37" stroke-width="3" />
+                <line x1="${x0}" y1="${yAxis}" x2="${xEnd}" y2="${yAxis}" stroke="#d4af37" stroke-width="3" />
 
-                <circle cx="${x0}" cy="${yAxis}" r="7" fill="#e74c3c" />
-                <line x1="${x0}" y1="${yAxis + 8}" x2="${x0}" y2="${yAxis + 72}" stroke="#e74c3c" stroke-width="3" marker-end="url(#flecha-roja)" />
-                <text x="${x0}" y="${yAxis - 14}" fill="#ffffff" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">t = 0</text>
-                <text x="${x0}" y="${yAxis + 94}" fill="#e74c3c" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">Capital (C)</text>
-                <text x="${x0}" y="${yAxis + 112}" fill="#ffffff" font-size="14" font-weight="bold" font-family="monospace" text-anchor="middle">-${fmtC}</text>
+                <line x1="${x0}" y1="${yAxis}" x2="${x0}" y2="${yAxis + 68}" stroke="#e74c3c" stroke-width="3.5" marker-end="url(#flecha-roja-u1)" />
+                <circle cx="${x0}" cy="${yAxis}" r="6" fill="#e74c3c" />
+                <text x="${x0}" y="${yAxis - 18}" text-anchor="middle" fill="#ff7675" font-size="12" font-weight="800" font-family="Segoe UI, sans-serif">t = 0 (Inicio)</text>
+                <text x="${x0}" y="${yAxis + 86}" text-anchor="middle" fill="#ff7675" font-size="13" font-weight="800" font-family="Courier New, monospace">-${fmtC}</text>
 
                 ${nodosHTML}
 
-                <path d="M ${x0} ${yAxis - 34} Q 450 52 ${xEnd} ${yAxis - 86}" fill="none" stroke="rgba(46, 204, 113, 0.45)" stroke-width="2" stroke-dasharray="6,5" />
-                <text x="450" y="72" fill="#2ecc71" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">
-                    + Interés Devengado: ${fmtI} (${unidadSingular} 0 → ${n})
-                </text>
+                <line x1="${xEnd}" y1="${yAxis}" x2="${xEnd}" y2="${yAxis - 68}" stroke="#2ecc71" stroke-width="3.5" marker-end="url(#flecha-verde-u1)" />
+                <circle cx="${xEnd}" cy="${yAxis}" r="6" fill="#2ecc71" />
+                <text x="${xEnd}" y="${yAxis + 24}" text-anchor="middle" fill="#2ecc71" font-size="12" font-weight="800" font-family="Segoe UI, sans-serif">t = ${n} ${etiquetaUnidad}</text>
+                <text x="${xEnd}" y="${yAxis - 82}" text-anchor="middle" fill="#2ecc71" font-size="13" font-weight="800" font-family="Courier New, monospace">+${fmtM}</text>
 
-                <circle cx="${xEnd}" cy="${yAxis}" r="7" fill="#2ecc71" />
-                <line x1="${xEnd}" y1="${yAxis - 8}" x2="${xEnd}" y2="${yAxis - 74}" stroke="#2ecc71" stroke-width="3" marker-end="url(#flecha-verde)" />
-                <text x="${xEnd}" y="${yAxis + 24}" fill="#ffffff" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">t = ${n} ${etiquetaUnidad}</text>
-                <text x="${xEnd}" y="${yAxis - 102}" fill="#2ecc71" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">Monto Futuro (M)</text>
-                <text x="${xEnd}" y="${yAxis - 84}" fill="#f3e5ab" font-size="14" font-weight="bold" font-family="monospace" text-anchor="middle">+${fmtM}</text>
+                <rect x="275" y="218" width="350" height="34" rx="8" fill="rgba(46, 204, 113, 0.08)" stroke="rgba(46, 204, 113, 0.35)" />
+                <text x="450" y="240" text-anchor="middle" fill="#2ecc71" font-size="12" font-weight="700" font-family="Courier New, monospace">
+                    Monto Futuro (M) = ${fmtC} + ${fmtI} = ${fmtM}
+                </text>
             `;
 
             if (resumen) {
                 resumen.textContent = `t = 0: -${fmtC}  ⟶  t = ${n} ${etiquetaUnidad}: +${fmtM} (I = ${fmtI})`;
-            }
-        }
-
-        function cargarCaso(capital, tasa, plazo, base, enfocarDiagrama = false, idTarjeta = null) {
-            document.getElementById('val-capital').value = capital;
-            document.getElementById('val-tasa').value = tasa;
-            document.getElementById('val-plazo').value = plazo;
-            document.getElementById('val-base').value = base;
-            ejecutarMotorCalculo();
-
-            document.querySelectorAll('#seccion-ejercicios-u1 .tarjeta-ejercicio').forEach(t => t.classList.remove('activa-diagrama'));
-            if (idTarjeta) {
-                const tarjeta = document.getElementById(idTarjeta);
-                if (tarjeta) tarjeta.classList.add('activa-diagrama');
-            }
-
-            if (enfocarDiagrama) {
-                const panelDiagrama = document.getElementById('panel-diagrama-tiempo-u1');
-                if (panelDiagrama) {
-                    panelDiagrama.classList.add('resaltado');
-                    panelDiagrama.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    setTimeout(() => panelDiagrama.classList.remove('resaltado'), 1600);
-                }
-            } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
 
@@ -4328,6 +4337,7 @@
 
         // INICIALIZACIÓN
         window.addEventListener('DOMContentLoaded', () => {
+            renderizarEjerciciosU1();
             inicializarCatalogoFormulasU1();
             seleccionarFormulaU2(0);
             ejecutarMotorCalculo();
